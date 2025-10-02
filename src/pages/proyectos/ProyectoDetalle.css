@@ -1,0 +1,517 @@
+/* ProyectoDetalle main import - combina fragmentos separados para mejor mantenimiento */
+@import './ProyectoDetalle.base.css';
+@import './ProyectoDetalle.charts.css';
+@import './ProyectoDetalle.objetivos.css';
+
+.objetivo-enterprise:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Información principal del objetivo */
+.objetivo-main-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  background: #fafbfc;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.objetivo-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+}
+
+.objetivo-number {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.objetivo-number span {
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.objetivo-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.objetivo-name-enterprise {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
+.objetivo-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.peso-enterprise,
+.progreso-enterprise {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.separator {
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+.objetivo-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.progress-container-enterprise {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.progress-bar-enterprise {
+  width: 120px;
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill-enterprise {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6 0%, #1e40af 100%);
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+.status-badge-enterprise {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge-enterprise.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-badge-enterprise.in-progress {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-badge-enterprise.pending {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+/* Actividades empresariales */
+.actividades-enterprise {
+  padding: 0;
+}
+
+.actividades-header-enterprise {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.actividades-header-enterprise h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.actividades-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  background: #e2e8f0;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+/* Tabla de actividades */
+.actividades-table {
+  background: white;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr;
+  /* Añadimos una columna fija para peso al final (80px) y dejamos la columna 'Actividad' flexible */
+  grid-template-columns: 2fr 1.5fr 1fr 1fr 80px;
+}
+
+.table-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr 80px; /* misma estructura que header */
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.2s ease;
+  align-items: center;
+}
+
+.table-row:hover {
+  background: #f8fafc;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+/* Centrar también los encabezados de las columnas Progreso y Estado */
+.table-header .col-progress,
+.table-header .col-status {
+  justify-self: center;
+  text-align: center;
+}
+
+.col-name .activity-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.4;
+  white-space: nowrap; /* evitar salto de línea */
+  overflow: hidden; /* recortar si es necesario */
+  text-overflow: ellipsis; /* mostrar ... si el texto es largo */
+}
+
+/* Columna de peso */
+.col-peso {
+  justify-self: center;
+  text-align: center;
+}
+.peso-cell {
+  font-weight: 600; /* un poco más gruesa para destacar el peso */
+  color: #374151;
+}
+
+.col-dates .date-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.date-start,
+.date-end {
+  font-weight: 600;
+}
+
+.date-separator {
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+.col-progress .progress-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center; /* centrar contenido de progreso */
+}
+
+.mini-progress-bar {
+  width: 60px;
+  height: 6px;
+  background: #f1f5f9;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.col-progress .progress-text {
+  font-size: 13px; 
+  font-weight: 600; 
+  color: #1e293b; 
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.col-status .activity-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  justify-content: center; 
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.activity-status.completed .status-dot {
+  background: #10b981;
+}
+
+.activity-status.completed span {
+  color: #059669;
+}
+
+.activity-status.in-progress .status-dot {
+  background: #3b82f6;
+}
+
+.activity-status.in-progress span {
+  color: #1e40af;
+}
+
+.activity-status.pending .status-dot {
+  background: #94a3b8;
+}
+
+.activity-status.pending span {
+  color: #64748b;
+}
+
+/* Estado vacío empresarial */
+.empty-state-enterprise {
+  text-align: center;
+  padding: 80px 40px;
+  background: #fafbfc;
+  border-radius: 12px;
+  border: 2px dashed #e2e8f0;
+}
+
+.empty-content {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.empty-icon-enterprise {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 24px;
+  color: #94a3b8;
+  background: #f1f5f9;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state-enterprise h3 {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.empty-state-enterprise p {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* Compact overrides: mantener ajustes pero evitar !important para respetar estilos específicos de componentes */
+/* Renombrado a prefijos pd- para evitar colisiones globales (coincide con ProyectoDetalle.jsx) */
+.pd-proyecto-header {
+  padding: 12px 0;
+  margin-bottom: 12px;
+}
+.pd-proyecto-header .pd-header-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pd-proyecto-header .pd-project-name-container {
+  flex: 1 1 auto;
+  min-width: 0; /* permitir ellipsis en el nombre si es necesario */
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  text-align: left;
+}
+.pd-proyecto-header .pd-project-status-container {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.pd-proyecto-header .pd-header-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+/* Forzar que el título y la descripción estén alineados a la izquierda */
+.pd-proyecto-header .pd-project-name-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left; /* asegurar que el contenedor mantenga alineación izquierda */
+}
+.pd-proyecto-header .pd-proyecto-descripcion,
+.pd-proyecto-header .pd-project-name-container .pd-proyecto-descripcion,
+.pd-proyecto-header .pd-project-name-container .pd-proyecto-title,
+.pd-proyecto-header .pd-proyecto-title {
+  margin-top: 8px;
+  margin-bottom: 0;
+  text-align: left !important;
+  align-self: flex-start;
+}
+.pd-proyecto-title { font-size: 20px; }
+/* Estilo empresarial del header (dashboard) */
+.pd-proyecto-header {
+  background: #cccccc00;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  margin-bottom: 16px;
+}
+.pd-proyecto-header .pd-header-content { align-items: flex-start; }
+.pd-proyecto-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  margin: 0;
+}
+.pd-proyecto-descripcion {
+  font-size: 14px;
+  color: #475569;
+  margin-top: 6px;
+}
+.pd-project-status-container { align-self: flex-start; margin-top: 15px; }
+
+/* Badge de estado con colores consistentes a las cards */
+.pd-estado-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  display: inline-block;
+  line-height: normal;
+  border: 1px solid transparent;
+}
+.pd-estado-badge.en-progreso {
+  background: linear-gradient(135deg, rgba(255,250,230,0.6), rgba(250,248,236,0.6));
+  color: rgba(231, 145, 15, 0.65);
+  border-color: rgba(16,24,32,0.06);
+}
+.pd-estado-badge.planificado {
+  background: linear-gradient(135deg, rgba(235, 245, 255, 0.9), rgba(245, 250, 255, 0.9));
+  color: rgba(19, 105, 209, 0.95);
+  border-color: rgba(59,130,246,0.12);
+}
+.pd-estado-badge.completado {
+  background: linear-gradient(135deg, rgba(121, 248, 161, 0.6), rgba(195, 243, 219, 0.6));
+  color: rgb(0, 97, 49);
+  border-color: rgba(16,24,32,0.06);
+}
+.pd-estado-badge.pendiente {
+  background: linear-gradient(135deg, rgba(255,245,245,0.6), rgba(255,250,250,0.6));
+  color: rgba(214, 21, 21, 0.6);
+  border-color: rgba(16,24,32,0.06);
+}
+.pd-estado-badge.cancelado {
+  background: linear-gradient(135deg, rgba(247, 224, 227, 0.85), rgba(240, 223, 223, 0.85));
+  color: rgba(224, 19, 19, 0.9);
+  border-color: rgba(185,28,28,0.12);
+  box-shadow: 0 2px 6px rgba(185,28,28,0.06);
+}
+.pd-estado-badge.pausado {
+  background: linear-gradient(135deg, rgba(248,249,250,0.6), rgba(243,244,246,0.6));
+  color: rgba(60,70,80,0.55);
+  border-color: rgba(16,24,32,0.05);
+}
+/* Ajustes para metric cards: no usar !important para permitir que hojas más específicas (charts.css) las controlen */
+.metric-card { padding: 14px; border-radius: 12px; }
+.metric-icon-container { top: 12px; right: 12px; width: 44px; height: 44px; }
+.metric-icon { width: 24px; height: 24px; }
+.metric-content { padding-right: 56px; }
+.metric-value { font-size: 22px; }
+.info-section, .chart-section, .objetivos-section { padding: 12px; }
+.proyecto-detalle .proyecto-header {
+  padding: 12px 0;
+  margin-bottom: 12px;
+}
+.proyecto-detalle .proyecto-title { font-size: 20px; }
+
+/* Ajustes para metric cards: no usar !important para permitir que hojas más específicas (charts.css) las controlen */
+.proyecto-detalle .metric-card { padding: 14px; border-radius: 12px; }
+.proyecto-detalle .metric-icon-container { top: 12px; right: 12px; width: 44px; height: 44px; }
+.proyecto-detalle .metric-icon { width: 24px; height: 24px; }
+.proyecto-detalle .metric-content { padding-right: 56px; }
+.proyecto-detalle .metric-value { font-size: 22px; }
+
+.proyecto-detalle .info-section, .proyecto-detalle .chart-section, .proyecto-detalle .objetivos-section { padding: 12px; }
+
+.circular-chart-canvas { width: 180px; height: 180px; }
+.circular-chart-canvas canvas { width: 180px; height: 180px; }
+
+.legend-item { padding: 3px 6px; font-size: 11px; max-width: 170px; }
+
+.objetivo-enterprise { border-radius: 10px; box-shadow: 0 1px 6px rgba(0,0,0,0.04); }
+.objetivo-main-info { padding: 10px; }
+.objetivo-number { width: 34px; height: 34px; border-radius: 8px; }
+.objetivo-number span { font-size: 14px; }
+.objetivo-name-enterprise { font-size: 15px; margin-bottom: 6px; }
+.progress-bar-enterprise { width: 90px; height: 6px; }
+
+.actividad-card-modern { padding: 8px; }
+.actividad-name-modern { font-size: 13px; }
+
+.pd-section-header-enterprise { margin-bottom: 12px; padding-bottom: 8px; }
+.pd-summary-number { font-size: 16px; }
+
+/* Ajustes responsivos: reducir gaps en pantallas pequeñas */
+@media (max-width: 800px) {
+  .metrics-grid { gap: 12px; }
+  .metric-value { font-size: 18px; }
+  .pd-proyecto-title { font-size: 20px; }
+  /* En pantallas pequeñas ocultamos la columna de peso para ahorrar espacio */
+  .table-header, .table-row { grid-template-columns: 1fr 1fr 1fr; }
+  .col-peso, .table-header .col-peso { display: none; }
+  .col-name .activity-name { white-space: normal; overflow: visible; text-overflow: clip; }
+}

@@ -1,0 +1,77 @@
+/* Estilos para el componente ActividadInput */
+.actividad-input-wrapper {
+  position: relative;
+}
+
+.actividad-input {
+  width: 100%;
+}
+
+.actividad-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  background: white;
+  border: 1px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.actividad-options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.actividad-option {
+  padding: 10px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease;
+}
+
+.actividad-option:hover {
+  background-color: #f5f5f5;
+}
+
+.actividad-option:last-child {
+  border-bottom: none;
+}
+
+.actividad-no-results {
+  padding: 10px 12px;
+  color: #666;
+  font-style: italic;
+  text-align: center;
+  border-bottom: none;
+}
+
+/* Estados de foco para accesibilidad */
+.actividad-input:focus + .actividad-dropdown,
+.actividad-dropdown:focus-within {
+  border-color: #007bff;
+}
+
+/* Indicador de carga */
+.actividad-input:disabled {
+  background-color: #f8f9fa;
+  cursor: not-allowed;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .actividad-dropdown {
+    max-height: 150px;
+  }
+  
+  .actividad-option {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+}

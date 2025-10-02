@@ -1,0 +1,259 @@
+/* Proyecto Wizard Step 1 - Distribución del Presupuesto */
+
+/* Estilos para checkbox de fase */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  margin: 16px 0;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #374151;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #1e40af;
+  cursor: pointer;
+}
+
+.checkbox-text {
+  font-weight: 500;
+}
+
+/* Distribución del presupuesto */
+.distribution-section {
+  background: #f0f9ff !important;
+  border: 1px solid #bae6fd !important;
+  border-radius: 12px !important;
+  padding: 24px !important;
+  margin: 24px 0 !important;
+  box-shadow: 0 6px 20px rgba(0, 86, 164, 0.2), 0 4px 8px rgba(0, 86, 164, 0.15), 0 2px 4px rgba(0, 86, 164, 0.1) !important;
+}
+
+.distribution-section h4 {
+  color: #0056a4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-align: center;
+  justify-content: center;
+}
+
+/* Header de distribución con contador */
+.distribution-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.distribution-header h4 {
+  margin: 0;
+}
+
+.distribution-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.budget-totals {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Chips unificados: Asignado / Distribuido con el mismo look del contador */
+.badge,
+.budget-counter-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  font-size: 12px;
+  font-family: inherit; /* misma familia de fuente */
+  font-weight: 600; /* peso consistente */
+  letter-spacing: 0.025em; /* espaciado consistente entre letras */
+  border-radius: 999px;
+  background: #ffffff; /* base white like screenshot */
+  border: 1px solid #e6eef7; /* soft border */
+  color: #334155;
+  text-transform: none;
+  line-height: 1; /* altura de línea consistente */
+  box-shadow: 0 6px 18px rgba(2,6,23,0.06); /* subtle outer shadow */
+}
+
+/* Estilos específicos para badges de asignación */
+.badge.assigned {
+  background: #ffffff;
+  color: #334155;
+  border-color: #e6eef7;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  font-family: inherit;
+}
+
+.badge.distributed {
+  background: #ffffff;
+  color: #334155;
+  border-color: #e6eef7;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  font-family: inherit;
+}
+
+/* Variantes: solo cambian color/border, mantienen fondo blanco y sombra */
+.budget-counter-badge.completed {
+  background: #ffffff;
+  color: #065f46;
+  border-color: #a7f3d0;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  font-family: inherit;
+}
+
+.budget-counter-badge.mismatch {
+  background: #ffffff;
+  color: #334155;
+  border-color: #e2e8f0;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  font-family: inherit;
+}
+
+.budget-counter-badge.exceeded {
+  background: #ffffff;
+  color: #b91c1c;
+  border-color: #fecaca;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  font-family: inherit;
+}
+
+.distribution-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.distribution-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.distribution-row .form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #374151;
+  font-size: 14px;
+}
+
+.distribution-row .form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  background: #ffffff;
+}
+
+.distribution-row .form-group input:focus {
+  outline: none;
+  border-color: #0056a4;
+  box-shadow: 0 0 0 3px rgba(0, 86, 164, 0.1);
+}
+
+/* Estilos específicos para Step1 - campos fuera de distribución tienen fondo gris */
+.wizard-step .form-section:not(.distribution-section) .form-group input,
+.wizard-step .form-section:not(.distribution-section) .form-group select,
+.wizard-step .form-section:not(.distribution-section) .form-group textarea {
+  background: #f3f4f6;
+}
+
+/* Estilos para campos deshabilitados en modo edición */
+.form-input:disabled,
+select:disabled,
+textarea:disabled {
+  background-color: #f9fafb !important;
+  color: #6b7280 !important;
+  border-color: #d1d5db !important;
+  cursor: not-allowed !important;
+  opacity: 0.8 !important;
+}
+
+.form-input:disabled::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Estilo especial para mostrar que el campo está en modo solo lectura */
+.form-group:has(.form-input:disabled) .form-label::after,
+.form-group:has(select:disabled) > label::after {
+  content: " (Solo lectura)";
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: normal;
+}
+
+/* Estilos para campos readonly especiales */
+.readonly-field {
+  position: relative;
+}
+
+.readonly-field .form-input {
+  background-color: #f9fafb;
+  color: #374151;
+  border-color: #d1d5db;
+  font-weight: 500;
+}
+
+.readonly-indicator {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-style: italic;
+  pointer-events: none;
+}
+
+/* Responsive para distribución */
+@media (max-width: 768px) {
+  .distribution-grid {
+    padding: 12px;
+  }
+
+  .distribution-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .distribution-row:last-child {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+
+  .distribution-row:last-child > *:first-child,
+  .distribution-row:last-child > *:last-child {
+    justify-self: stretch;
+  }
+}

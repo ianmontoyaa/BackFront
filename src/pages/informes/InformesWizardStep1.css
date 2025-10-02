@@ -1,0 +1,57 @@
+/* Informes - Step 1: Selección de Proyectos */
+.projects-selection { margin-bottom: 32px; }
+
+.selection-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+}
+
+.search-controls { padding: 12px 16px; display: flex; justify-content: center; align-items: center; }
+.search-input-wrapper { position: relative; width: 100%; max-width: 900px; margin: 0 auto; }
+.search-input { width: 100%; padding: 12px 44px 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; color: #111827; background: #ffffff; box-shadow: 0 1px 2px rgba(16,24,40,0.04); }
+.search-input:focus { outline: none; border-color: #0056a4; box-shadow: 0 4px 12px rgba(0,86,164,0.08); }
+.clear-search { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: transparent; border: none; font-size: 18px; color: #6b7280; cursor: pointer; padding: 4px 6px; }
+.clear-search:hover { color: #111827; }
+.selected-count { font-weight: 600; color: #1e293b; }
+
+.btn-link { background: none; border: none; color: #3b82f6; font-weight: 500; cursor: pointer; text-decoration: underline; }
+.btn-link:hover { color: #1d4ed8; }
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+@media (min-width: 1200px) { .projects-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; } }
+@media (max-width: 768px) { .projects-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; } .project-card { padding: 6px; min-height: 70px; } }
+@media (max-width: 480px) { .projects-grid { grid-template-columns: 1fr; gap: 8px; } .project-card { padding: 6px; min-height: 64px; } }
+
+.project-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 6px; padding: 8px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); position: relative; min-height: 78px; display:flex; align-items:center; justify-content:center; }
+.project-card { transition: transform 220ms ease, opacity 220ms ease, max-height 260ms ease, margin 220ms ease, padding 220ms ease; will-change: transform, opacity, max-height; }
+.project-card.hidden { opacity: 0; transform: translateY(-6px) scale(0.995); pointer-events: none; max-height: 0; margin: 0; padding-top: 0.01px; padding-bottom: 0.01px; }
+.projects-grid { grid-auto-rows: 1fr; }
+.project-card:hover { border-color: #cbd5e1; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); transform: translateY(-2px); }
+.project-card.selected { border-color: #0056a4; background: #f0f9ff; box-shadow: 0 4px 16px rgba(0, 86, 164, 0.15); }
+.project-card-header { display: none; }
+
+.project-checkbox { position: absolute; top: 6px; right: 6px; cursor: pointer; display: inline-block; z-index: 10; }
+.project-checkbox input[type="checkbox"] { opacity: 0; position: absolute; cursor: pointer; }
+.checkmark { display: inline-block; width: 16px; height: 16px; border: 2px solid #d1d5db; border-radius: 3px; background: #ffffff; transition: all 0.2s ease; position: relative; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+.project-checkbox:hover .checkmark { border-color: #0056a4; box-shadow: 0 2px 6px rgba(0, 86, 164, 0.15); }
+.project-checkbox input:checked ~ .checkmark { background: #0056a4; border-color: #0056a4; transform: scale(1.1); }
+.project-checkbox input:checked ~ .checkmark::after { content: ''; position: absolute; left: 50%; top: 46%; width: 4px; height: 8px; border: solid #ffffff; border-width: 0 2px 2px 0; transform: translate(-50%, -50%) rotate(45deg); box-sizing: content-box; }
+
+/* keep an accessible hit area even though input is visually hidden */
+.project-checkbox input[type="checkbox"]:focus + .checkmark,
+.project-checkbox input[type="checkbox"]:focus ~ .checkmark { outline: 2px solid rgba(0,86,164,0.12); outline-offset: 2px; }
+
+.project-card-content { padding-top: 4px; text-align: center; width: calc(100% - 40px); /* dejar espacio para el checkbox en la esquina */ }
+.project-name { color: #1e293b; font-size: 13px; font-weight: 600; margin: 0 0 4px 0; line-height: 1.1; }
+.project-objective { color: #64748b; font-size: 11px; line-height: 1.2; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.empty-state { text-align: center; padding: 48px 24px; color: #64748b; }
+
+.loading-container, .error-container { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px; text-align: center; }
+.loading-spinner { width: 40px; height: 40px; border: 4px solid #e2e8f0; border-top: 4px solid #3b82f6; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 16px; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }

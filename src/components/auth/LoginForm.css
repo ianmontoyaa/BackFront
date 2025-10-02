@@ -1,0 +1,526 @@
+/* Complete redesign to match the split-screen COTECMAR design */
+
+/* Main Page Wrapper with Light Gray Background */
+.login-page-wrapper {
+  min-height: 100vh;
+  background: #f1f3f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Main Card Container with Shadow and Rounded Corners */
+.login-main-card {
+  width: 100%;
+  max-width: 1200px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), 0 8px 25px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  /* Levantar ligeramente la card principal */
+  margin-top: -20px;
+  animation: slideInUp 1s ease-out 0.2s both;
+}
+
+/* Main Container - Split Screen Layout */
+.login-container {
+  display: flex;
+  min-height: 520px; /* Reducido para que la slide (branding) sea menos alta verticalmente */
+  animation: none; /* Remove fadeIn as it's now on wrapper */
+}
+
+/* Left Section - Branding */
+.login-branding {
+  flex: 1;
+  background: linear-gradient(135deg, #4f7cff 0%, #7b9cff 50%, #a8c0ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 28px; /* Padding reducido para ocupar menos espacio vertical */
+  position: relative;
+  overflow: hidden;
+}
+/* Hacer la slide (branding) menos ancha horizontalmente en pantallas grandes */
+@media (min-width: 992px) {
+  .login-branding {
+    flex: 0 0 42%; /* ocupa ~42% del ancho */
+    max-width: 42%;
+  }
+
+  .login-form-section {
+    flex: 0 0 58%;
+    max-width: 58%;
+  }
+}
+
+/* Removido float innecesario y simplificado ::before */
+.login-branding::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+}
+
+.branding-content {
+  max-width: 500px;
+  text-align: left;
+  color: white;
+  z-index: 2;
+  position: relative;
+  animation: slideInLeft 1s ease-out 0.3s both;
+}
+
+.logo-section {
+  margin-bottom: 40px;
+  text-align: center; /* Centrar logo y texto */
+}
+
+.cotecmar-logo {
+  max-width: 120px;
+  height: auto;
+  margin: 0 auto 20px auto; /* Centrar horizontalmente */
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.company-description {
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.9;
+  margin: 0;
+  font-weight: 300;
+  text-align: center; /* Centrar texto COTECMAR */
+}
+
+.welcome-section {
+  text-align: center;
+}
+
+.welcome-subtitle {
+  font-size: 16px;
+  font-weight: 300;
+  margin: 0 0 20px 0;
+  opacity: 0.9;
+  animation: slideInUp 1s ease-out 0.6s both;
+}
+
+.welcome-title {
+  font-size: 48px;
+  font-size: 40px; 
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 18px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  animation: slideInUp 1s ease-out 0.8s both;
+}
+
+.welcome-divider {
+  width: 60px;
+  height: 3px;
+  background: white;
+  margin: 0 auto 18px auto;
+  border-radius: 2px;
+  animation: expandWidth 1s ease-out 1s both;
+}
+
+.welcome-description {
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin: 0;
+  font-weight: 300;
+  animation: slideInUp 1s ease-out 1.2s both;
+}
+
+/* Mantener centrado en pantallas pequeñas para mejor legibilidad */
+@media (max-width: 768px) {
+  .branding-content {
+    text-align: center;
+  }
+}
+
+/* Right Section - Login Form */
+.login-form-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: #f8fafc;
+}
+
+/* Form Card with Shadow and Rounded Corners */
+.login-form-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 4px 15px rgba(0, 0, 0, 0.05);
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  animation: slideInLeft 1s ease-out 0.3s both;
+}
+
+.login-form-container {
+  width: 100%;
+}
+
+/* Form Styles */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lf-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lf-form-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  margin: 0;
+}
+
+.lf-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.lf-input-wrapper:focus-within .lf-input-icon {
+  color: #4f7cff;
+}
+
+.lf-form-group.error .lf-form-input {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+.lf-form-group.error .lf-input-icon {
+  color: #dc2626;
+}
+
+.lf-input-icon {
+  position: absolute;
+  left: 16px;
+  color: #9ca3af;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.lf-form-input {
+  width: 100%;
+  padding: 16px 16px 16px 50px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 16px;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.lf-form-input:focus {
+  outline: none;
+  border-color: #4f7cff;
+  box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.1);
+}
+
+.lf-form-input:focus + .lf-input-icon,
+.lf-form-input:focus ~ .lf-input-icon {
+  color: #4f7cff;
+}
+
+.lf-form-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Quitar el icono de ojo del navegador en campos de contraseña */
+.lf-form-input[type="password"]::-ms-reveal,
+.lf-form-input[type="password"]::-ms-clear {
+  display: none;
+}
+
+.lf-form-input[type="password"]::-webkit-credentials-auto-fill-button,
+.lf-form-input[type="password"]::-webkit-strong-password-auto-fill-button {
+  display: none !important;
+}
+
+/* Para Edge/Internet Explorer */
+.lf-form-input[type="password"]::-ms-reveal {
+  display: none;
+}
+
+/* Para otros navegadores */
+.lf-form-input[type="password"] {
+  -webkit-text-security: disc;
+}
+
+.lf-password-toggle {
+  position: absolute;
+  right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.lf-password-toggle:hover {
+  color: #4f7cff;
+  background: rgba(79, 124, 255, 0.1);
+}
+
+/* Form Options Row */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0;
+}
+
+/* checkbox 'Recordarme' removed from markup; styles deleted */
+
+.forgot-password-link {
+  font-size: 14px;
+  color: #4f7cff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.forgot-password-link:hover {
+  color: #3b66ff;
+  text-decoration: underline;
+}
+
+/* Submit Button */
+.submit-button {
+  background: #4f7cff;
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.submit-button:hover:not(.disabled) {
+  background: #3b66ff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(79, 124, 255, 0.3);
+}
+
+.submit-button:active:not(.disabled) {
+  transform: translateY(0);
+}
+
+.submit-button.disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Error Alert */
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.alert-error {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+/* Ajuste: asegurar que el icono SVG quede centrado verticalmente y tenga tamaño consistente */
+.alert .alert-icon svg,
+.alert .alert-icon > svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* Form Error Messages */
+.form-error {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Animations */
+/* Optimizado: keyframes simplificadas y más livianas */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+  to {
+    filter: brightness(0) invert(1) drop-shadow(0 0 15px rgba(255, 255, 255, 0.6));
+  }
+
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .login-page-wrapper {
+    padding: 15px;
+  }
+
+  .login-main-card {
+    max-width: 100%;
+  }
+
+  .login-container {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .login-branding {
+    min-height: 40vh;
+    padding: 40px 20px;
+  }
+
+  .welcome-title {
+    font-size: 36px;
+  }
+
+  .login-form-section {
+    padding: 40px 20px;
+  }
+
+  .login-form-card {
+    padding: 30px;
+  }
+
+  /* Evitar que la card se solape en pantallas medianas */
+  .login-main-card {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .login-page-wrapper {
+    padding: 10px;
+  }
+
+  .login-main-card {
+    border-radius: 16px;
+  }
+
+  .login-branding {
+    min-height: 35vh;
+    padding: 30px 20px;
+  }
+
+  .welcome-title {
+    font-size: 28px;
+
+  }
+
+  .login-form-card {
+    max-width: 100%;
+    padding: 25px;
+    border-radius: 16px;
+  }
+
+  .login-header h2 {
+    font-size: 28px;
+  }
+
+  .cotecmar-logo {
+    max-width: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-page-wrapper {
+    padding: 8px;
+  }
+
+  .login-main-card {
+    border-radius: 12px;
+  }
+
+  .login-branding {
+    min-height: 30vh;
+    padding: 20px 15px;
+  }
+
+  .welcome-title {
+    font-size: 24px;
+  }
+
+  .login-form-section {
+    padding: 30px 15px;
+  }
+
+  .login-form-card {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  /* Anular margin-top negativo en móviles pequeños */
+  .login-main-card {
+    margin-top: 0;
+  }
+
+  .form-input {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  .cotecmar-logo {
+    max-width: 80px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .form-input {
+    border-width: 3px;
+  }
+
+  .submit-button {
+    border: 2px solid #1a202c;
+  }
+}

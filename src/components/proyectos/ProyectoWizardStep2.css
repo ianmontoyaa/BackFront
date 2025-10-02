@@ -1,0 +1,855 @@
+/* Proyecto Wizard Step 2 - Objetivos y Actividades */
+
+/* Contenedor principal */
+.objetivos-container {
+  width: 100%;
+  max-width: 1280px; 
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Desktop: Inputs de fecha y peso más altos */
+@media (min-width: 901px) {
+  .nueva-actividad-form .actividad-row-1 .form-group .form-input,
+  .actividad-row-1 .form-input,
+  .objetivo-peso-wrapper .form-input {
+    height: 45px !important;
+    max-height: 45px !important;
+    padding: 12px 14px !important;
+    font-size: 16px !important;
+    box-sizing: border-box !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Si hay icono en input[type=date], alinearlo verticalmente */
+  .nueva-actividad-form .actividad-row-1 .form-group .form-input[type="date"] {
+    padding-right: 8px !important; /* reducir padding para acercar el icono al borde */
+    position: relative;
+  }
+}
+
+/* Posicionar el icono del calendario en la esquina derecha del input (WebKit) */
+.nueva-actividad-form .actividad-row-1 .form-group .form-input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0;
+  margin: 0;
+}
+
+/* Para otros navegadores, acercar icono reduciendo padding adicional y forzando alineamiento */
+.nueva-actividad-form .actividad-row-1 .form-group .form-input[type="date"] svg,
+.nueva-actividad-form .actividad-row-1 .form-group .form-input[type="date"] .calendar-icon {
+  margin-right: 6px;
+}
+
+
+.objetivo-subtitle{
+  text-align: left;
+}
+
+
+/* Tarjeta de objetivo */
+.objetivo-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+}
+
+/* Header del objetivo */
+.objetivo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px; 
+}
+
+.objetivo-header h4 {
+  margin: 0;
+  color: #111827;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-add-actividad {
+  background: #0988c4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-add-actividad:hover {
+  background: #0284c7;
+}
+
+.btn-add-actividad:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-delete-objetivo {
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-delete-objetivo:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* Subtítulo */
+.objetivo-subtitle {
+  margin: 0 0 12px 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+.objetivo-subtitle.center { text-align: center; }
+
+/* Formulario del objetivo - grid más separado */
+.objetivo-form {
+  display: grid;
+  grid-template-columns: minmax(300px, 650px) 180px; 
+  gap: 24px; 
+  align-items: center; 
+}
+
+/* Campo Nombre - específico y sin afectar peso */
+.objetivo-nombre-group { 
+  margin-bottom: 8px; 
+}
+
+.objetivo-nombre-group.center-label .form-label { 
+  text-align: center; 
+  display:block; 
+  margin-bottom:15px; 
+}
+
+.objetivo-nombre-group .form-label {
+  display: block;
+  color: #374151;
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.objetivo-nombre-input {
+  width: 100%;
+  height: 52px;
+  padding: 16px;
+  border: 1px solid #e5e7eb; 
+  border-radius: 10px; 
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  background-color: #f9fafb;
+  position: relative; 
+  z-index: 1;
+}
+
+.objetivo-nombre-input:focus {
+  outline: none;
+  border-color: #0056a4;
+  box-shadow: 0 0 0 3px rgba(0, 86, 164, 0.1);
+}
+
+.objetivo-nombre-input::placeholder {
+  color: #9ca3af;
+}
+
+.objetivo-nombre-input.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.objetivo-peso-wrapper {
+  width: 100%;
+  margin: 0;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; 
+}
+
+
+.objetivo-peso-wrapper .form-input {
+  width: 100%;
+  max-width: 100%;
+  font-size: 14px; 
+  position: relative;
+  z-index: 2;
+  border: 1px solid #e5e7eb; 
+  border-radius: 8px; 
+  padding: 10px 12px; 
+  box-sizing: border-box;
+}
+
+.objetivo-peso-wrapper .form-input {
+  max-width: 140px;
+}
+
+.objetivo-peso-wrapper .form-label {
+  font-size: 14px;
+}
+
+.objetivo-peso-wrapper .form-label {
+  display: block;
+  transform: none; 
+  margin: 0 0 8px 0; 
+  transition: none;
+}
+.objetivo-divider {
+  display: block;
+  width: 109%;
+  height: 1px; 
+  background-color: #e5e7eb; 
+  background-image: linear-gradient(to right, rgba(229,231,235,1), rgba(209,213,219,1), rgba(229,231,235,1));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  margin: 8px 0; 
+  border: none;
+  border-radius: 1px;
+  grid-column: 1 / -1; 
+}
+
+/* Formulario de nueva actividad */
+.nueva-actividad-form {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.nueva-actividad-form h5 {
+  color: #0056a4;
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: left; 
+  margin-left: 6px; 
+}
+
+/* Primera fila: 3 campos en línea — más anchos horizontalmente, misma altura */
+.actividad-row-1 {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr) 160px;
+  gap: 14px;
+  margin-bottom: 16px;
+  align-items: center; 
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Override para agrupar los campos: usar flex con anchos fijos y reducir el vacío entre ellos */
+.nueva-actividad-form .actividad-row-1 {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 24px;  
+  width: 100%;
+  align-items: flex-start;
+  justify-content: center; 
+}
+
+.nueva-actividad-form .actividad-row-1 .form-group {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0; 
+}
+
+/* Fechas: reducir ancho para optimizar layout */
+.nueva-actividad-form .actividad-row-1 .form-group:nth-child(1),
+.nueva-actividad-form .actividad-row-1 .form-group:nth-child(2) {
+  width: 290px;
+  max-width: 290px;
+}
+
+/* Peso: más compacto */
+.nueva-actividad-form .actividad-row-1 .form-group:nth-child(3) {
+  width: 120px;
+  max-width: 120px;
+}
+
+/* Inputs dentro mantienen ancho completo de su grupo */
+.nueva-actividad-form .actividad-row-1 .form-group .input-wrapper,
+.nueva-actividad-form .actividad-row-1 .form-group .form-input {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Centrar labels arriba pero sin ocupar demasiado alto */
+.nueva-actividad-form .actividad-row-1 .form-group .form-label {
+  text-align: center;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+/* Ajuste fino de altura para inputs de fecha y peso */
+.nueva-actividad-form .actividad-row-1 .form-group .form-input {
+  height: 44px;
+  padding: 8px 10px;
+}
+
+/* Responsive: en pantallas estrechas volver a layout en columna */
+@media (max-width: 900px) {
+  .nueva-actividad-form .actividad-row-1 {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .nueva-actividad-form .actividad-row-1 .form-group:nth-child(1),
+  .nueva-actividad-form .actividad-row-1 .form-group:nth-child(2) {
+    width: calc(50% - 12px);
+    max-width: none;
+  }
+  .nueva-actividad-form .actividad-row-1 .form-group:nth-child(3) {
+  width: 120px; /* ancho reducido para legibilidad en móvil */
+  }
+}
+
+/* Ajustes específicos para el campo 'Peso' en breakpoints móviles */
+@media (max-width: 768px) {
+  .objetivo-peso-wrapper {
+    width: 100% !important;
+    margin: 6px 0 12px 0 !important;
+    align-self: auto !important;
+    display: block !important;
+  }
+
+  .objetivo-peso-wrapper .form-label {
+    display: block !important;
+    text-align: left !important;
+    margin-bottom: 6px !important;
+  }
+
+  .objetivo-peso-wrapper .form-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 8px 10px !important;
+    height: 44px !important;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Forzar aún más en móviles muy pequeños */
+  .objetivo-peso-wrapper {
+    width: 100% !important;
+    margin: 6px 0 12px 0 !important;
+  }
+  .objetivo-peso-wrapper .form-input {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    font-size: 14px !important;
+  }
+}
+
+/* Ajustes específicos para móvil pequeño */
+@media (max-width: 720px) {
+  .nueva-actividad-form {
+  padding: 12px;
+  overflow-x: hidden; 
+  }
+  .nueva-actividad-form .actividad-row-1 {
+    display: block; /* apilar */
+    gap: 12px;
+  }
+  .nueva-actividad-form .actividad-row-1 .form-group {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 8px;
+  }
+  .nueva-actividad-form .actividad-row-1 .form-group .form-label {
+    text-align: left;
+    margin-bottom: 6px;
+  }
+  .nueva-actividad-form .actividad-row-1 .form-group .form-input,
+  .nueva-actividad-form .actividad-row-1 .form-group .input-wrapper {
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+  /* Asegurar que el input Nombre en actividad-row-2 no se salga */
+  .nueva-actividad-form .actividad-row-2 .actividad-input-wrapper,
+  .nueva-actividad-form .actividad-row-2 .actividad-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    border-radius: 8px;
+    overflow: hidden;
+    display: block;
+  }
+  .nueva-actividad-form .actividad-row-2 .actividad-input {
+    margin: 0 !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  /* Botones: asegurar que no se solapen y queden visibles */
+  .actividad-actions {
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+  }
+}
+
+/* Forzar altura máxima para que los campos no crezcan en alto */
+.actividad-row-1 .form-input {
+  height: 50px;
+  max-height: 100px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+}
+
+/* Asegurar que los wrappers ocupen el ancho de la celda */
+.actividad-row-1 .input-wrapper,
+.actividad-row-1 .actividad-input-wrapper {
+  width: 100%;
+}
+
+/* Segunda fila: Descripción con label arriba (una sola columna) */
+.actividad-row-2 { 
+  margin-bottom: 16px; 
+  margin-top: 8px; 
+  max-width: 1100px; 
+  margin-left: auto;
+  margin-right: auto;
+}
+.actividad-row-2 .form-label { 
+  display:block; 
+  margin-bottom:8px; 
+  color:#374151; 
+  font-weight:500; 
+  font-size:14px; 
+}
+
+/* Forzar mayor ancho para el input Nombre de la actividad */
+.nueva-actividad-form .actividad-row-2 .actividad-input-wrapper,
+.nueva-actividad-form .actividad-row-2 .actividad-input,
+.nueva-actividad-form .actividad-row-2 .form-input {
+  width: 100% !important;
+  max-width: 1080px !important; 
+  box-sizing: border-box !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+@media (max-width: 900px) {
+  /* En pantallas pequeñas aseguramos 100% sin margen lateral */
+  .nueva-actividad-form .actividad-row-2 .actividad-input,
+  .nueva-actividad-form .actividad-row-2 .actividad-input-wrapper,
+  .nueva-actividad-form .actividad-row-2 .form-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+.objetivo-form .form-error {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  min-height: 18px; 
+}
+
+/* Error específico del nombre como fila completa */
+.objetivo-nombre-error {
+  margin-bottom: 4px;
+}
+.actividad-row-1 .form-input,
+.actividad-row-1 .actividad-input {
+  height: 44px;
+  max-height: 44px;
+  box-sizing: border-box;
+}
+
+input[id^="objetivo-nombre-"] {
+  height: 50px; 
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #e5e7eb; 
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+input[id^="objetivo-nombre-"].error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+input[id^="objetivo-nombre-"] {
+  max-width: 100%;
+  width: 100%;
+  display: block;
+}
+
+/* Alinear el espaciado de labels para que ambos inputs queden a la misma altura */
+.objetivo-nombre-group .form-label,
+.objetivo-peso-wrapper .form-label {
+  margin-bottom: 8px;
+}
+
+/* Centrado horizontal definitivo de la primera fila */
+.nueva-actividad-form .actividad-row-1 {
+  justify-content: center;
+}
+
+@media (min-width: 1200px) {
+  .nueva-actividad-form .actividad-row-1 {
+    transform: translateX(-18px);
+  }
+}
+
+.objetivo-nombre-group .form-label {
+  margin-top: 3px;
+} 
+
+.objetivo-peso-wrapper .form-input {
+  height: 50px; 
+}
+
+.objetivo-nombre-group,
+.objetivo-peso-wrapper,
+.nueva-actividad-form,
+.actividad-row-1,
+.actividad-row-2 {
+  position: relative;
+}
+
+
+/* Botones de acción */
+.actividad-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.btn-save-actividad,
+.btn-cancel-actividad {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-save-actividad {
+  background: #0056a4;
+  color: white;
+  border: none;
+}
+
+.btn-save-actividad:hover {
+  background: #004494;
+}
+
+.btn-cancel-actividad {
+  background: white;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+.btn-cancel-actividad:hover {
+  background: #f9fafb;
+}
+
+/* Actividades guardadas */
+.actividades-section {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.actividad-item {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.actividad-item:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Tabla de actividades estilo compacto */
+.actividades-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 0 0;
+  table-layout: fixed;
+}
+.actividades-table thead th {
+  font-size: 11px;
+  color: #6b7280;
+  padding: 6px 8px;
+  border-bottom: 1px solid #eef2f7;
+  letter-spacing: 0.6px;
+}
+
+/* Proporciones de columnas */
+.actividades-table thead th:nth-child(1) { width: 45%; text-align: left; }
+.actividades-table thead th:nth-child(2) { width: 22%; text-align: center; }
+.actividades-table thead th:nth-child(3) { width: 18%; text-align: center; }
+.actividades-table thead th:nth-child(4) { width: 8%; text-align: center; }
+.actividades-table thead th:nth-child(5) { width: 7%; text-align: center; }
+.actividades-table tbody td {
+  padding: 8px 10px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 13px;
+  color: #111827;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+.actividad-name { font-weight: 600; font-size: 14px; }
+.actividad-periodo { color: #9ca3af; font-size: 12px; text-align: center; }
+.actividad-peso { text-align: center; font-weight:700; color:#111827; }
+.actividad-actions-cell { text-align: center; white-space: nowrap; }
+
+.progress-cell { display:flex; align-items:center; justify-content:center; }
+.progress-label-text { font-size:13px; color:#111827; font-weight:700; }
+
+/* Ajustes para botones en la tabla */
+.btn-edit-actividad, .btn-delete-actividad { margin-left:6px; }
+
+.actividad-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.actividad-nombre {
+  font-size: 15px;
+  font-weight: 500;
+  color: #111827;
+  min-width: 200px;
+}
+
+.actividad-dates {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.actividad-date-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.actividad-date-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: #10b981;
+}
+
+.actividad-date-icon.end {
+  background: #ef4444;
+}
+
+.actividad-date {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.btn-delete-actividad {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.12s;
+}
+
+.btn-delete-actividad:hover {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+/* Botón editar actividad */
+.btn-edit-actividad {
+  background: none;
+  border: none;
+  color: #2563eb;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  margin-right: 6px;
+}
+
+.btn-edit-actividad:hover {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+/* Aumentar tamaño del símbolo dentro de los botones para mejorar legibilidad */
+.btn-delete-actividad,
+.btn-edit-actividad {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Botón añadir objetivo */
+.add-objetivo-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.btn-add-objetivo {
+  background: white;
+  color: #37383b;
+  border: 2px dashed #bae6fd;
+  border-radius: 8px;
+  padding: 20px 40px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.btn-add-objetivo:hover {
+  background: #f0f9ff;
+  border-color: #0056a4;
+}
+
+.actividades-table tbody tr td:first-child { text-align: left; }
+.actividades-table tbody tr td:nth-child(2) { text-align: center; }
+.actividades-table tbody tr td:nth-child(3) { text-align: center; }
+.actividades-table tbody tr td:nth-child(4) { text-align: center; }
+.actividades-table tbody tr td:nth-child(5) { text-align: center; }
+
+@media (max-width: 720px) {
+  .actividades-table { table-layout: auto; }
+  .actividades-table thead { display: none; }
+  .actividades-table tbody td { display: block; width: 100%; padding: 10px 8px; }
+  .actividades-table tbody td .progress-bar { width: 100%; }
+  .actividad-name { font-size: 15px; margin-bottom: 6px; }
+  .actividad-periodo, .actividad-progress, .actividad-status, .actividad-actions-cell { text-align: left; }
+  .actividad-actions-cell { margin-top: 8px; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .objetivos-container {
+    padding: 0 8px;
+  }
+  
+  .objetivo-card {
+    padding: 16px;
+  }
+
+  /* En móviles, mantener grid pero en una sola columna para evitar cambios de flujo inesperados */
+  .objetivo-form {
+    display: grid;
+    grid-template-columns: 1fr; /* una columna estable */
+    gap: 12px;
+    align-items: start;
+  }
+
+  .objetivo-peso-wrapper { width: 100%; margin: 8px 0 20px 0; }
+
+  /* evitar la elevación en móvil */
+  .objetivo-peso-wrapper {
+    transform: none;
+    align-self: auto;
+  }
+
+  .nueva-actividad-form .actividad-row-1 {
+  grid-template-columns: 1fr; /* apilado */
+  gap: 12px;
+  }
+
+  /* Quitar desplazamiento en móvil */
+  .actividad-row-1 {
+  transform: none;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  }
+
+
+
+  .nueva-actividad-form .actividad-row-2 .form-label {
+    text-align: left;
+  }
+
+  .actividad-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .actividad-nombre {
+    min-width: auto;
+  }
+
+  .actividad-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .btn-delete-actividad {
+    align-self: flex-end;
+  }
+
+  /* Resetear transformaciones de labels que desplazaban inputs en móvil */
+  .objetivo-peso-wrapper .form-label {
+    transform: none !important;
+    display: block;
+    margin-left: 0;
+  }
+
+  /* Forzar inputs de nombre y peso a ocupar todo el ancho en móvil */
+  input[id^="objetivo-nombre-"],
+  .objetivo-peso-wrapper .form-input,
+  .objetivo-nombre-input {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+}

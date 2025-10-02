@@ -1,0 +1,294 @@
+.proyectos-container { display: flex; flex-direction: column; gap: 32px; margin-bottom: 32px; }
+.proyecto-container { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); transition: all 0.2s ease; }
+.proyecto-container:hover { border-color: #cbd5e1; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); }
+.proyecto-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #f1f5f9; }
+.proyecto-title-section { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.proyecto-nombre { color: #1e293b; font-size: 20px; font-weight: 700; margin: 0; }
+.proyecto-stats { display: flex; gap: 6px; align-items: center; }
+.stat-badge { 
+  display: flex; 
+  align-items: center; 
+  gap: 6px; 
+  padding: 6px 10px; 
+  border-radius: 12px; 
+  font-size: 13px; 
+  font-weight: 600; 
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.stat-svg-icon { display: inline-block; vertical-align: middle; width: 18px; height: 18px; margin-right: 8px; color: inherit; }
+.stat-badge.stat-actividades { 
+  background: #f0f7ff; /* azul pálido */
+  color: #2563eb; /* azul medio */
+  border: 1px solid #dbeafe; /* borde pálido */
+}
+.stat-badge.stat-horas { 
+  background: #eef6f6; /* teal/azul pálido */
+  color: #0f766e; /* teal oscuro para contraste */
+  border: 1px solid #cfecef; /* borde teal suave */
+}
+.stat-badge:hover { box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+.stat-icon { font-size: 13px; opacity: 0.85; }
+.stat-value { font-weight: 700; font-size: 14px; }
+.stat-label { font-size: 12px; opacity: 0.8; }
+.objetivo-selector { display: flex; align-items: center; gap: 12px; }
+.objetivo-selector label { color: #374151; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.objetivo-select { min-width: 280px; padding: 10px 16px; border: 2px solid #d1d5db; border-radius: 8px; background: #ffffff; color: #374151; font-size: 14px; font-weight: 500; transition: all 0.2s ease; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; padding-right: 40px; }
+.objetivo-select:focus { outline: none; border-color: #0056a4; box-shadow: 0 0 0 3px rgba(0, 86, 164, 0.1); }
+.actividades-container { margin-top: 20px; }
+/* Grid responsive corporativo (1 / 2 / 3 columnas) */
+/* Grid base: móvil una columna */
+.actividades-grid { 
+  display: grid; 
+  grid-template-columns: 1fr; 
+  gap: 24px; /* aumentado para más separación entre filas y columnas */
+  align-items: stretch; 
+}
+
+/* Tablet: dos columnas estrechas */
+@media (min-width: 640px) { 
+  .actividades-grid { 
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Desktop: forzar 4 columnas angostas (≈180px) */
+@media (min-width: 1000px) { 
+  .actividades-grid { 
+    grid-template-columns: repeat(4, minmax(0, 260px));
+    justify-content: space-between; /* distribuir */
+  }
+  .main-content.sidebar-expanded .actividades-grid { 
+    grid-template-columns: repeat(4, minmax(0, 260px));
+  }
+}
+@media (min-width: 1400px) { 
+  .actividades-grid { 
+    grid-template-columns: repeat(4, 260px); 
+    justify-content: start; 
+    column-gap: 36px; /* mayor separación horizontal en pantallas grandes */
+  }
+}
+/* Tarjeta compacta corporativa / Compact card variant */
+.actividad-card { 
+  background: #ffffff; 
+  border: 1px solid #cfd8e3; 
+  border-radius: 8px; 
+  padding: 8px 10px 6px; 
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; 
+  box-shadow: 0 1px 3px rgba(16,24,40,0.05); 
+  position: relative; 
+  width: 100%;
+  max-width: 260px; /* nuevo ancho mayor */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: default;
+  min-height: 150px;
+  padding: 12px 14px 10px; /* aumentar padding interno */
+}
+.actividad-card:hover { border-color: #b3c2d1; background: #f8fafc; box-shadow: 0 4px 10px rgba(16,24,40,0.08); }
+/* Eliminado contorno azul global dentro de la card */
+.actividad-card:focus-within { outline: none; }
+/* (hover redefinido arriba) */
+/* Encabezado compacto alineado */
+.actividad-header { 
+  margin-bottom: 0; 
+  text-align: left; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: flex-start; 
+  gap: 2px;
+  min-height: 56px;
+}
+.actividad-card:not(.completed) .actividad-header { margin-bottom: 1px; }
+.actividad-card:not(.completed) .actividad-inputs { margin-top: 1px; }
+.actividad-nombre { color: #0f1724; font-size: 15px; font-weight: 700; margin: 0 0 6px 0; line-height: 1.15; text-align: left; width: 100%; letter-spacing: 0.2px; }
+.actividad-progreso-actual { 
+  display: flex; 
+  align-items: center; 
+  gap: 6px; 
+  justify-content: flex-start;
+  width: 100%;
+  font-size: 12px;
+  padding-top: 6px; /* separa del título */
+  border-top: 1px solid rgba(15,23,36,0.04); /* línea sutil */
+  margin-top: 4px;
+}
+.progreso-label { font-size: 12px; color: #64748b; font-weight: 500; }
+.progreso-bar { width: 64px; height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+.progreso-fill { height: 100%; background: linear-gradient(90deg, #10b981 0%, #059669 100%); transition: width 0.3s ease; border-radius: 3px; }
+.progreso-text { font-size: 11px; font-weight: 600; color: #059669; min-width: 28px; }
+
+.actividad-inputs { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin-top: 0; }
+.actividad-inputs-row { 
+  display: flex; 
+  flex-wrap: nowrap; 
+  align-items: flex-end; 
+  justify-content: flex-start; 
+  gap: 8px;
+  padding-left: 0;
+}
+
+.input-group { display: flex; flex-direction: column; gap: 4px; position: relative; }
+.input-group label { color: #374151; font-size: 12px; font-weight: 600; letter-spacing: 0.2px; }
+.form-input { 
+  padding: 8px 10px; 
+  border: 1.5px solid #cbd5e1; 
+  border-radius: 6px; 
+  background: #ffffff; 
+  color: #1f2937; 
+  font-size: 13px; 
+  transition: all 0.15s ease; 
+  line-height: 1.25; 
+  height: 38px; 
+  box-sizing: border-box; 
+  width: 100%;
+}
+.form-input:focus { outline: none; border-color: #64748b; box-shadow: none; }
+.form-input::placeholder { color: #9ca3af; }
+.form-input:disabled { background: #f9fafb; color: #9ca3af; border-color: #e5e7eb; cursor: not-allowed; }
+
+/* Distribución mitad y mitad dentro de la card */
+.input-group-horas, .input-group-avance {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0; /* evita overflow cuando el espacio es muy estrecho */
+}
+
+/* Forzar disposición vertical consistente para que quepa en ancho reducido */
+.input-group-avance { display: flex; flex-direction: column; }
+.input-group-avance label { margin-bottom: 2px; }
+
+/* Simplificar horas también (por si en algún momento se hace inline) */
+.input-group-horas { display: flex; flex-direction: column; }
+
+@media (min-width: 640px) {
+  /* Mantener fila horizontal y mitad/mitad; ya no hacemos label-inline para conservar claridad */
+  .actividad-inputs-row { flex-wrap: nowrap; flex-direction: row; }
+}
+
+@media (max-width: 640px) {
+  /* En móviles cada grupo ocupa toda la fila apilados */
+  .actividad-inputs-row { flex-wrap: wrap; flex-direction: column; gap: 10px; }
+  .input-group-horas, .input-group-avance { width: 100%; }
+}
+
+.input-with-suffix { position: relative; display: flex; align-items: center; }
+.input-with-suffix .form-input { padding-right: 20px; }
+.input-suffix { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #6b7280; font-size: 13px; font-weight: 500; pointer-events: none; line-height: 1; }
+.input-hint { color: #059669; font-size: 11px; font-weight: 500; margin-top: 2px; }
+/* Estilo visual para inputs con error (avance > max permitido) */
+.form-input.input-error { border-color: #dc2626; box-shadow: 0 0 0 2px rgba(220,38,38,0.08); }
+.form-input.input-error:focus { box-shadow: 0 0 0 3px rgba(220,38,38,0.18); }
+.input-hint.error { color: #ef4444; }
+.input-error-text { color: #ef4444; font-size: 12px; margin-top: 6px; font-weight: 600; }
+
+/* Estado deshabilitado visual para botón siguiente cuando hay errores */
+.wizard-actions .btn-primary[disabled], .wizard-actions .btn-primary.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  box-shadow: none;
+}
+input[type=number].form-input::-webkit-outer-spin-button,
+input[type=number].form-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number].form-input { -moz-appearance: textfield; appearance: textfield; }
+
+.actividad-card.completed { background: #f2fbf6; border-color: #3ba166; }
+.actividad-card.completed::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg,#169154,#0d7d46); border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+.actividad-card.completed:hover { background: #e9f7ef; border-color: #318d58; }
+/* Eliminado badge de texto para completado */
+.actividad-badge-placeholder { display: none; }
+.actividad-badge-placeholder { margin-top: 6px; height: 26px; width: 100%; max-width: 150px; }
+
+@media (max-width: 768px) {
+  .actividades-grid { grid-template-columns: 1fr; gap: 12px; }
+  .proyecto-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .proyecto-title-section { align-self: stretch; }
+  .proyecto-stats { justify-content: flex-start; flex-wrap: wrap; gap: 4px; }
+  .stat-badge { font-size: 10px; padding: 3px 6px; }
+  .stat-icon { font-size: 10px; }
+  .stat-value { font-size: 10px; }
+  .stat-label { font-size: 9px; }
+  .objetivo-selector { align-self: stretch; }
+  .objetivo-select { min-width: auto; width: 100%; }
+}
+
+@media (max-width: 640px) {
+  .actividad-nombre { font-size: 14px; font-weight: 700; }
+  .actividad-progreso-actual { font-size: 11px; padding-top: 4px; }
+}
+
+/* Foco accesible sutil para teclado */
+.form-input:focus-visible { border-color: #0f6ccf; box-shadow: 0 0 0 1px rgba(15,108,207,0.35); }
+
+/* Ajuste cuando sidebar expandido reduce ancho útil en desktops grandes */
+@media (min-width: 1200px) {
+  .main-content.sidebar-expanded .actividades-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Weekly Hours Validation Styles */
+.weekly-hours-validation {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.weekly-hours-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.weekly-hours-label {
+  color: #495057;
+}
+
+.weekly-hours-value {
+  color: #0066cc;
+  font-weight: 600;
+}
+
+.weekly-hours-separator {
+  color: #6c757d;
+  margin: 0 4px;
+}
+
+.weekly-hours-error {
+  text-align: center;
+  padding: 12px;
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 6px;
+  color: #721c24;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.weekly-hours-ok {
+  text-align: center;
+  padding: 12px;
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 6px;
+  color: #155724;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.weekly-hours-error-msg {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+  padding: 12px;
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 6px;
+  color: #721c24;
+  font-size: 14px;
+}

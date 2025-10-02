@@ -1,0 +1,71 @@
+/* Página del Wizard de Nuevo Proyecto */
+.nuevo-proyecto-wizard-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding: 20px 0;
+}
+
+.nuevo-proyecto-wizard-page .proyecto-wizard {
+  margin: 20px auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos específicos para FormInput en el wizard */
+.wizard-form .form-group {
+  margin-bottom: 0;
+}
+
+.wizard-form .form-label {
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #333;
+  font-size: 14px;
+  display: block;
+}
+
+.wizard-form .required-asterisk {
+  color: #f44336;
+}
+
+.wizard-form .input-wrapper {
+  position: relative;
+}
+
+.wizard-form .form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  box-sizing: border-box;
+}
+
+.wizard-form .form-input:focus {
+  outline: none;
+  border-color: #2196F3;
+  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+}
+
+.wizard-form .form-input.error {
+  border-color: #f44336;
+  box-shadow: 0 0 0 2px rgba(244, 67, 54, 0.2);
+}
+
+.wizard-form .form-error {
+  color: #f44336;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .nuevo-proyecto-wizard-page {
+    padding: 10px;
+  }
+  
+  .nuevo-proyecto-wizard-page .proyecto-wizard {
+    margin: 10px auto;
+  }
+}

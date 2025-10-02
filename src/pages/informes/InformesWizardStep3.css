@@ -1,0 +1,471 @@
+/* Estilos específicos para InformesWizardStep3 - Resumen */
+.metric-svg-icon { display: inline-block; vertical-align: middle; width: 14px; height: 14px; margin-right: 4px; color: inherit; }
+.no-data-svg { display: inline-block; vertical-align: middle; width: 24px; height: 24px; color: inherit; }
+.step3-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Resumen general del informe */
+.informe-summary {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 32px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.informe-summary h4 {
+  margin: 0 0 20px 0;
+  color: #2d3748;
+  font-size: 18px;
+  font-weight: 600;
+  border-bottom: 2px solid #0056a4;
+  padding-bottom: 8px;
+}
+
+.summary-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #f7fafc;
+  border-radius: 6px;
+  border-left: 4px solid #0056a4;
+}
+
+.summary-item.highlight {
+  background: #f0f9ff;
+  border-left-color: #0284c7;
+  font-weight: 600;
+}
+
+.summary-item .label {
+  font-weight: 600;
+  color: #4a5568;
+  font-size: 14px;
+}
+
+.summary-item .value {
+  color: #2d3748;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.summary-item.highlight .value {
+  color: #0284c7;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Detalle por proyecto */
+.projects-detail h4 {
+  margin: 0 0 24px 0;
+  color: #2d3748;
+  font-size: 18px;
+  font-weight: 600;
+  border-bottom: 2px solid #0056a4;
+  padding-bottom: 8px;
+}
+
+.project-detail-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.project-detail-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.project-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.project-name {
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.objective-badge {
+  background: #e0f2fe;
+  color: #0277bd;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #b3e5fc;
+}
+
+.activities-summary {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+  margin-top: 20px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.activities-count,
+.hours-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.activities-count .count,
+.hours-total .count {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0056a4;
+  line-height: 1;
+}
+
+.activities-count .label,
+.hours-total .label {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Reducir separación debajo del header dentro de cada objetivo */
+.objective-block .project-detail-header {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+}
+
+.activities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity-summary-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 16px;
+  transition: all 0.2s ease;
+}
+
+.activity-summary-item:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.activity-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.activity-name {
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.activity-metrics {
+  display: flex;
+  gap: 8px; /* reducido para juntar métricas */
+  align-items: center;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: #475569;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.metric-icon {
+  font-size: 14px;
+}
+
+.current-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+  min-width: 100px;
+}
+
+/* Scoped estilos para el wizard de informes: evitar colisiones globales */
+.informes-wizard .progress-bar {
+  flex: 1;
+  height: 8px; /* Aumentado para mejor visibilidad */
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.informes-wizard .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+  transition: width 0.3s ease;
+  border-radius: 4px;
+}
+
+/* Barra de progreso proyectada simplificada */
+.informes-wizard .progress-fill-projected {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981 0%, #059669 100%); /* Verde empresarial */
+  transition: width 0.3s ease;
+  border-radius: 4px;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+}
+
+.informes-wizard .progress-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #059669; /* Verde coordinado con la barra */
+  min-width: 45px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Mensajes de error y éxito */
+.error-message {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+/* Contenedor que centra la card de error en el espacio disponible */
+.step3-error-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  /* Establecer min-height para que el centrado vertical tenga efecto en pantallas grandes
+     y dejar que en pantallas pequeñas el contenido se comporte de forma natural. */
+  min-height: 220px;
+  margin-bottom: 24px;
+}
+
+.step3-error-center .error-message {
+  margin: 0; /* quitar margin-bottom redundante dentro del centering */
+  max-width: 720px; /* evita que la card crezca demasiado en pantallas grandes */
+  width: 100%;
+}
+
+.error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.error-icon svg,
+.error-icon > svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.error-text h4 {
+  margin: 0 0 8px 0;
+  color: #dc2626;
+  font-size: 16px;
+}
+
+.error-text p {
+  margin: 0;
+  color: #991b1b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.success-message {
+  text-align: center;
+  padding: 40px 20px;
+  max-width: 400px;
+  margin: 0 auto 24px auto;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+}
+
+.success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.success-check-icon {
+  width: 48px;
+  height: 48px;
+  color: #16a34a; /* verde principal */
+}
+
+.success-message h4 {
+  color: #166534;
+  margin: 0 0 8px 0;
+  font-size: 18px;
+}
+
+.success-message p {
+  color: #15803d;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Mensaje sin datos */
+.no-data-message {
+  text-align: center;
+  padding: 60px 20px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.no-data-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.no-data-message h4 {
+  color: #4a5568;
+  margin: 0 0 12px 0;
+  font-size: 20px;
+}
+
+.no-data-message p {
+  color: #718096;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Sección de confirmación */
+.confirmation-section {
+  background: #f0fff4;
+  border: 1px solid #9ae6b4;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 32px;
+}
+
+.confirmation-section h4 {
+  margin: 0 0 12px 0;
+  color: #276749;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.confirmation-section p {
+  margin: 0;
+  color: #2f855a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Acciones del wizard */
+.wizard-actions .actions-right {
+  margin-left: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .step3-content {
+    padding: 16px;
+  }
+  
+  .project-detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .activities-summary {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .activity-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .activity-metrics {
+    align-self: flex-end;
+  }
+  
+  .current-progress {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .progress-label {
+    min-width: auto;
+  }
+  
+  .summary-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .summary-item .value {
+    text-align: left;
+  }
+  
+  .no-data-message {
+    padding: 40px 16px;
+  }
+  
+  .no-data-icon {
+    font-size: 48px;
+  }
+  
+  .no-data-message h4 {
+    font-size: 18px;
+  }
+}

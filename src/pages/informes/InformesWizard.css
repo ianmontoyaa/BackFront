@@ -1,0 +1,222 @@
+.informes-wizard {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.informes-wizard .wizard-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.informes-wizard .wizard-header h1 {
+  color: #1e293b;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+/* Stepper alineado con ProyectoWizard */
+.wizard-progress {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 32px 0;
+  position: relative;
+  background: #f9fafb;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.step-indicator:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: calc(100% - 40px);
+  height: 2px;
+  background: #d1d5db;
+  z-index: 1;
+  transition: background-color 0.3s ease;
+}
+
+.step-indicator.completed:not(:last-child)::after {
+  background: #0056a4;
+}
+
+.step-indicator.active:not(:last-child)::after {
+  background: linear-gradient(to right, #0056a4 50%, #d1d5db 50%);
+}
+
+.step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #9ca3af;
+  background: #ffffff;
+  border: 2px solid #d1d5db;
+  z-index: 2;
+  position: relative;
+  font-size: 16px;
+}
+
+.step-indicator.active .step-number,
+.step-indicator.completed .step-number {
+  background: #0056a4;
+  color: #ffffff;
+  border-color: #0056a4;
+}
+
+.step-title {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #6b7280;
+  text-align: center;
+  font-weight: 500;
+  min-width: 100px;
+}
+
+.step-indicator.active .step-title,
+.step-indicator.completed .step-title {
+  color: #0056a4;
+  font-weight: 600;
+}
+
+/* Wizard Actions */
+.wizard-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+/* Force primary buttons inside the informes wizard to use green (same as project wizard) */
+.informes-wizard .btn-primary,
+.wizard-step .btn-primary {
+  background: #008000;
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 128, 0, 0.2);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.btn-primary:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+/* Override específico para el wizard de informes: hover verde en botones principales */
+.informes-wizard .btn-primary:hover,
+.wizard-step .btn-primary:hover {
+  background: #006600; /* verde oscuro coherente con el estilo de proyecto */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 102, 0, 0.25);
+}
+
+.btn-secondary:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+
+.error-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .informes-wizard {
+    padding: 16px;
+  }
+  
+  .wizard-content {
+    padding: 24px 16px;
+  }
+
+  .wizard-progress {
+    padding: 12px 8px;
+    gap: 8px;
+    overflow-x: auto;
+  }
+
+  .step-indicator { min-width: 64px; padding: 4px 6px; flex: 0 0 auto; }
+  .step-number { width: 32px; height: 32px; font-size: 14px; }
+  .step-title { font-size: 12px; min-width: 70px; }
+  
+  .wizard-actions {
+    flex-direction: column;
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+  
+  .error-actions {
+    flex-direction: column;
+  }
+  
+  .actividad-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  
+  .actividad-progreso {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .wizard-progress { display: flex; flex-wrap: nowrap; padding: 8px 6px; gap: 6px; border-radius: 10px; }
+  .step-indicator { min-width: 56px; }
+  .step-number { width: 28px; height: 28px; font-size: 12px; }
+  .step-title { display: none; }
+  .step-indicator .step-number { margin-bottom: 0; }
+  .step-indicator:not(:last-child)::after { left: 60%; width: calc(100% - 80px); height: 1px; }
+}

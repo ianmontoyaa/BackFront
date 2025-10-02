@@ -1,0 +1,345 @@
+/* Estilos para la distribución mensual del presupuesto */
+.monthly-distribution-section {
+  margin-top: 1.25rem;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  overflow: visible; 
+}
+
+.monthly-distribution-section h4 {
+  color: #1e293b;
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.section-description {
+  color: #64748b;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+/* Recuadro (card) para cada rubro */
+.rubro-distribution {
+  background: #e6fbef; 
+  border-radius: 8px;
+  padding: 0.72rem;
+  border: 1px solid #adcebc; 
+    margin-bottom: 2.5rem; 
+    margin-top: 0.5rem;
+  display: block;
+  position: relative;
+  z-index: 0;
+  box-shadow: 0 6px 16px rgba(34,197,94,0.08), 0 3px 8px rgba(16,185,129,0.04);
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.rubro-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.rubro-header h5 {
+  color: #000; /* título del rubro en negro */
+  font-size: 1.2rem; /* aumentado para mayor legibilidad */
+  font-weight: 600;
+  margin: 0;
+  margin-left: 10px;
+}
+
+/* Ajustes responsivos para el título del rubro */
+@media (max-width: 768px) {
+  .rubro-header h5 {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .rubro-header h5 {
+    font-size: 0.98rem;
+  }
+}
+
+.rubro-totals {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+/* Badges compactos sin fondo, tipografía unificada y texto negro */
+.rubro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.12rem 0.35rem;
+  line-height: 1;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  color: #000; /* texto negro */
+  font-weight: 600;
+}
+
+.rubro-badge .amount {
+  font-weight: 600;
+  color: #000; /* asegurar cantidad en negro */
+}
+
+/* Contador de estado del rubro - estilo unificado */
+.rubro-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.12rem 0.35rem;
+  line-height: 1;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  color: #000 !important; /* texto negro consistente */
+  font-weight: 600;
+}
+
+/* Estados específicos del contador */
+.rubro-counter.exceeded {
+  color: #dc2626 !important; /* rojo para exceso */
+}
+
+.rubro-counter.mismatch {
+  color: #000 !important; /* negro para restante */
+}
+
+.rubro-counter.valid {
+  color: #16a34a !important; /* verde para completado */
+}
+
+.total-assigned {
+  color: #000 !important;
+  font-weight: 600;
+}
+
+.total-distributed {
+  color: #000 !important;
+  font-weight: 600;
+}
+
+.total-distributed.error {
+  color: #000 !important;
+}
+
+/* diferencia / delta */
+.rubro-difference,
+.rubro-difference * {
+  color: #000 !important;
+  font-weight: 600;
+}
+
+.rubro-totals {
+  color: #000; /* forzar texto negro en el contenedor de totales */
+}
+
+.validation-error {
+  color: #000 !important; /* forzar negro para Diferencia */
+  font-weight: 600;
+  font-size: 0.82rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.12rem 0.4rem;
+}
+
+/* Estilos para cuando la distribución excede el presupuesto */
+.validation-error.exceeded {
+  color: #dc2626 !important; /* rojo para exceso */
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.rubro-badge.exceeded {
+  color: #dc2626 !important;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.rubro-distribution.exceeded {
+  border-color: #f87171;
+  background: #fef2f2;
+  /* sombra rojiza, ahora más tenue */
+  box-shadow: 0 5px 12px rgba(248, 113, 113, 0.10);
+  z-index: 2;
+}
+
+.rubro-distribution:hover {
+  transform: translateY(-3px);
+  /* hover con sombra ligeramente más pronunciada pero tenue */
+  box-shadow: 0 10px 24px rgba(34,197,94,0.10), 0 5px 12px rgba(16,185,129,0.06);
+}
+
+.rubro-distribution.exceeded .rubro-header {
+  border-bottom-color: #fecaca;
+}
+
+.months-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.5rem;
+}
+
+/* Si el contenedor padre usa flex/grid, preferimos usar gap para separación entre items */
+.monthly-distribution-section {
+  display: block; /* preferimos block por defecto, pero si se sobrescribe con flex/grid aplicamos gap */
+}
+
+.monthly-distribution-section > .rubro-distribution {
+  /* fallback: si el padre aplica display:flex o grid, forzamos gap usando margin en children */
+    margin-bottom: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+/* Si el contenedor externo usa display:flex con wrap, aseguramos separación lateral */
+.monthly-distribution-section.flex-wrap {
+  display: flex;
+  flex-direction: column;
+    gap: 1.5rem; /* aumentar gap cuando el padre usa flex para mantener separación */
+}
+
+.month-input {
+  display: flex;
+  flex-direction: column;
+}
+
+.month-input label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0f172a; /* slate-900 */
+  margin-bottom: 0.3rem;
+  text-transform: none;
+}
+
+/* Inputs con estilo empresarial y suave */
+.month-input input {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1; /* slate-300 */
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 0.9rem;
+  color: #0f172a; /* texto principal */
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.month-input input::placeholder {
+  color: #94a3b8; /* slate-400 */
+}
+
+.month-input input:hover:not(:disabled) {
+  border-color: #94a3b8; /* slate-400 */
+}
+
+.month-input input:focus {
+  outline: none;
+  border-color: #2563eb; /* azul corporativo */
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Estado de error (validación de campo) */
+.month-input input.error {
+  border-color: #dc2626; /* rojo */
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+/* Estado de excedido del rubro: aplica a todos los inputs del bloque */
+.rubro-distribution.exceeded .month-input input {
+  border-color: #dc2626;
+  background-color: #fff;
+}
+
+/* Estado de desajuste (no coincide pero no excede) */
+.rubro-distribution.invalid:not(.exceeded) .month-input input {
+  border-color: #cbd5e1; /* slate-300 (gris más suave) */
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); /* sombra sutil */
+}
+
+.month-input input:disabled {
+  background-color: #f8fafc;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.month-input .error-message {
+  color: #dc2626;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .months-grid {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  }
+  
+  .rubro-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .rubro-totals {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .monthly-distribution-section {
+    padding: 0.75rem;
+  }
+  
+  .months-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 0.5rem;
+  }
+  
+  .month-input input {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+  }
+  
+  .month-input label {
+    font-size: 0.78rem;
+  }
+}
+
+/* Optimización para muchos meses */
+@media (min-width: 1200px) {
+  .months-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+}
+
+/* Para proyectos con muchos meses (más de 6) */
+.months-grid.many-months {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.4rem;
+}
+
+.many-months .month-input input {
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+}
+
+.many-months .month-input label {
+  font-size: 0.74rem;
+  margin-bottom: 0.18rem;
+}
