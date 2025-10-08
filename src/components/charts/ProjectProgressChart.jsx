@@ -40,8 +40,8 @@ const ProjectProgressChart = ({ series, title = 'Avance del Proyecto', isExpande
         borderWidth: 2,
         pointRadius: (series.realReported || []).map(r => r ? 3 : 0),
         pointHoverRadius: (series.realReported || []).map(r => r ? 5 : 0),
-        cubicInterpolationMode: 'monotone',
-        tension: 0.25,
+        cubicInterpolationMode: 'default',
+        tension: 0.5,
         spanGaps: false,
       }
     ]
@@ -137,23 +137,19 @@ const ProjectProgressChart = ({ series, title = 'Avance del Proyecto', isExpande
   if (!reported[i] && !(ptRadius > 0)) return;
         const { x, y } = pt;
 
-        // Con el espacio adicional, ahora podemos usar la posición original
-        let labelY = y - 6; // Aumentado de -4 para dar un poco más de separación
+        let labelY = y - 6; 
         const text = `${Number(val).toFixed(0)}%`;
 
-        // Medir ancho del texto para evitar recortarlo en los extremos
         const metrics = ctx.measureText(text);
         const textWidth = metrics.width || 20;
 
-        // Limites en coordenadas de canvas
         const leftLimit = padding;
         const rightLimit = chart.width - padding;
 
   // Ajustar X si la etiqueta se sale del canvas
   let drawX = x;
 
-  // Si el valor es exactamente 100, empujar ligeramente a la derecha
-  const smallOffset = 10; // píxeles a desplazar para que no se vea pegado al borde
+  const smallOffset = 10; 
   if (Number(val) === 100) drawX = x + smallOffset;
 
   if (x - textWidth / 2 < leftLimit) drawX = leftLimit + textWidth / 2;
@@ -178,6 +174,7 @@ const ProjectProgressChart = ({ series, title = 'Avance del Proyecto', isExpande
   return (
     <div className={`progress-chart-container ${isExpanded ? 'expanded' : ''}`}>
       <h3 className="chart-title">{title}</h3>
+      <div className="chart-subtitle">Fecha vs %Avance</div>
       <div className={`progress-chart-canvas ${isExpanded ? 'xlarge' : 'large'}`}>
         <Line data={data} options={options} plugins={[pointLabelsPlugin]} />
       </div>

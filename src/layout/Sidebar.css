@@ -18,6 +18,9 @@
 
 .sidebar.collapsed {
   width: 70px;
+  /* permitir que los tooltips se muestren fuera del ancho del sidebar */
+  overflow: visible;
+  overflow-x: visible;
 }
 
 /* Header */
@@ -396,6 +399,48 @@
   padding-right: 0.5rem;
   width: auto; 
   margin: 0.125rem 0; 
+}
+
+/* Tooltip pequeño cuando la sidebar está colapsada */
+.sidebar.collapsed .nav-link {
+  position: relative;
+  overflow: visible; /* evitar que el tooltip se recorte */
+}
+
+.sidebar-tooltip {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-6px);
+  background: #111827; /* gris oscuro */
+  color: #ffffff;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  z-index: 2000;
+}
+
+.sidebar.collapsed .nav-link:hover .sidebar-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Añadir pequeña flecha hacia la izquierda */
+.sidebar-tooltip::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent #111827 transparent transparent;
 }
 
 .sidebar.collapsed .nav-item .nav-link .nav-text {

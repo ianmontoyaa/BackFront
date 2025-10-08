@@ -8,6 +8,10 @@ const NuevoProyectoWizard = lazy(() => import('../pages/proyectos/NuevoProyectoW
 const ProyectoDetalle = lazy(() => import('../pages/proyectos/ProyectoDetalle'));
 const EditarProyectoWizard = lazy(() => import('../pages/proyectos/EditarProyectoWizard'));
 const InformesWizard = lazy(() => import('../pages/informes/InformesWizard'));
+const UsuariosHome = lazy(() => import('../pages/usuarios/UsuariosHome'));
+const RegistroUsuarioPage = lazy(() => import('../pages/usuarios/RegistroUsuarioPage'));
+const InformesRoutes = lazy(() => import('./informesRoutes'));
+const UsuariosRoutes = lazy(() => import('./usuariosRoutes'));
 const Notificaciones = lazy(() => import('../pages/Notificaciones'));
 import ProtectedRoute from '../components/auth/ProtectedRoute';
 import RoleProtectedRoute from '../components/auth/RoleProtectedRoute';
@@ -72,19 +76,10 @@ export default function AppRoutes() {
               />
             </Route>
             
-            {/* Informes - Con permisos diferenciados */}
-            <Route path="/informes">
-              <Route 
-                index 
-                element={
-                  <RoleProtectedRoute requiredPermission={RECURSOS.INFORMES}>
-                    <InformesWizard />
-                  </RoleProtectedRoute>
-                } 
-              />
-            </Route>
+            <Route path="/informes/*" element={<InformesRoutes />} />
 
-            {/* Notificaciones - Accesible para todos los usuarios autenticados */}
+            <Route path="/usuarios/*" element={<UsuariosRoutes />} />
+
             <Route path="/notificaciones" element={<Notificaciones />} />
             
             <Route path="/" element={<SmartRedirect />} />

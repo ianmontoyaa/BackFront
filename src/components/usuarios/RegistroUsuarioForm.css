@@ -1,0 +1,487 @@
+/* Estilos para el formulario de registro de usuario */
+.registro-usuario-form {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.registro-usuario-form .form-container {
+  width: 100%;
+}
+
+.registro-usuario-form .form-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.registro-usuario-form .form-header h2 {
+  color: #1f2937;
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.registro-usuario-form .form-header p {
+  color: #6b7280;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.registro-usuario-form .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.registro-usuario-form .form-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.registro-usuario-form .form-section h3 {
+  color: #374151;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.registro-usuario-form .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.registro-usuario-form .form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #374151;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.registro-usuario-form .form-group input,
+.registro-usuario-form .form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background-color: white;
+}
+
+.registro-usuario-form .form-group input:focus,
+.registro-usuario-form .form-group select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.registro-usuario-form .form-group input.error,
+.registro-usuario-form .form-group select.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.registro-usuario-form .form-group input:disabled,
+.registro-usuario-form .form-group select:disabled {
+  background-color: #f9fafb;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.registro-usuario-form .password-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.registro-usuario-form .password-input-container input {
+  padding-right: 3rem;
+}
+
+.registro-usuario-form .password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  font-size: 1rem;
+  color: #6b7280;
+  transition: color 0.2s ease;
+}
+
+.registro-usuario-form .password-toggle:hover {
+  color: #374151;
+}
+
+.registro-usuario-form .password-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Reutilizar estilo del toggle del login para consistencia */
+.registro-usuario-form .lf-password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.registro-usuario-form .lf-password-toggle:hover {
+  color: #4f7cff;
+  background: rgba(79, 124, 255, 0.08);
+}
+
+/* Mensaje de confirmación de registro exitoso */
+.registro-usuario-form .success-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f0fdf4 0%, #f7fee7 100%);
+  border: 2px solid #bbf7d0;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.registro-usuario-form .success-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  color: #16a34a;
+}
+
+.registro-usuario-form .success-check-icon {
+  display: block;
+  color: #16a34a;
+}
+
+.registro-usuario-form .success-message h4 {
+  color: #166534;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+}
+
+.registro-usuario-form .success-message p {
+  color: #365314;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0 0 0.75rem 0;
+  max-width: 500px;
+}
+
+.registro-usuario-form .success-message p:last-of-type {
+  font-size: 0.9rem;
+  color: #4d7c0f;
+  font-style: italic;
+}
+
+/* Duplicados con prefijo cp- para el recuadro de confirmación específico (evitar colisiones) */
+.registro-usuario-form .cp-success-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f0fdf4 0%, #f7fee7 100%);
+  border: 2px solid #bbf7d0;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.registro-usuario-form .cp-success-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  color: #16a34a;
+}
+
+.registro-usuario-form .cp-success-check-icon {
+  display: block;
+  color: #16a34a;
+}
+
+.registro-usuario-form .cp-success-message h4 {
+  color: #166534;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+}
+
+.registro-usuario-form .cp-success-message p {
+  color: #365314;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0 0 0.75rem 0;
+  max-width: 500px;
+}
+
+.registro-usuario-form .cp-success-message p:last-of-type {
+  font-size: 0.9rem;
+  color: #4d7c0f;
+  font-style: italic;
+}
+
+/* Ocultar ojito nativo del navegador SOLO dentro del formulario de registro */
+.registro-usuario-form input[type="password"]::-ms-reveal,
+.registro-usuario-form input[type="password"]::-ms-clear {
+  display: none;
+}
+
+.registro-usuario-form input[type="password"]::-webkit-credentials-auto-fill-button,
+.registro-usuario-form input[type="password"]::-webkit-strong-password-auto-fill-button {
+  display: none !important;
+}
+
+.registro-usuario-form input[type="password"]::-webkit-text-security {
+  /* mantener oculto el botón nativo */
+  display: none;
+}
+
+.registro-usuario-form .error-message {
+  color: #ef4444;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.registro-usuario-form .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.registro-usuario-form .nivel-box {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border: 1px solid #e6eef8;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.registro-usuario-form .nivel-box p {
+  margin: 0 0 0.5rem 0;
+  color: #374151;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.registro-usuario-form .radio-group {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.registro-usuario-form .radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #374151;
+  font-weight: 600;
+}
+
+.registro-usuario-form .roles-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.registro-usuario-form .role-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  background: #fbfdff;
+  border: 1px solid #eef6ff;
+  font-weight: 500;
+}
+
+.registro-usuario-form .role-checkbox input {
+  width: 16px;
+  height: 16px;
+}
+
+/* Grid organizado para roles con estilos por tipo */
+.registro-usuario-form .roles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.5rem;
+}
+
+.registro-usuario-form .role-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  background: #fbfdff;
+  border: 1px solid #eef6ff;
+  font-weight: 500;
+}
+
+.registro-usuario-form .role-checkbox.role-admin,
+.registro-usuario-form .role-checkbox.role-tecnico,
+.registro-usuario-form .role-checkbox.role-presupuestal,
+.registro-usuario-form .role-checkbox.role-gestor,
+.registro-usuario-form .role-checkbox.role-monitor,
+.registro-usuario-form .role-checkbox.role-default {
+  background-color: #fbfbfb; /* neutro suave */
+  border-color: #e6e9ee;
+  color: #374151; /* gris oscuro uniforme */
+}
+
+.registro-usuario-form .btn-primary,
+.registro-usuario-form .btn-secondary {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+  min-width: 120px;
+}
+
+.registro-usuario-form .btn-primary {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.registro-usuario-form .btn-primary:hover:not(:disabled) {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.registro-usuario-form .btn-primary:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.registro-usuario-form .btn-secondary {
+  background-color: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.registro-usuario-form .btn-secondary:hover:not(:disabled) {
+  background-color: #e5e7eb;
+  border-color: #9ca3af;
+}
+
+.registro-usuario-form .btn-secondary:disabled {
+  background-color: #f9fafb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .registro-usuario-form {
+    padding: 1rem;
+    margin: 1rem;
+  }
+
+  .registro-usuario-form .form-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .registro-usuario-form .form-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .registro-usuario-form .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .registro-usuario-form .btn-primary,
+  .registro-usuario-form .btn-secondary {
+    width: 100%;
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .registro-usuario-form {
+    padding: 0.75rem;
+    margin: 0.5rem;
+    border-radius: 8px;
+  }
+
+  .registro-usuario-form .form-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .registro-usuario-form .form-section h3 {
+    font-size: 1.125rem;
+  }
+
+  .registro-usuario-form .form-group {
+    margin-bottom: 1rem;
+  }
+}
+
+/* --- Fixes conservadores para evitar overflow y desbordes --- */
+
+/* Asegurar box-sizing global sólo para este componente */
+.registro-usuario-form, .registro-usuario-form * {
+  box-sizing: border-box;
+}
+
+/* Evitar que elementos del grid excedan su columna */
+.registro-usuario-form .form-grid > * {
+  min-width: 0;
+}
+
+/* Inputs dentro de containers flexibles deben poder encoger */
+.registro-usuario-form .password-input-container input,
+.registro-usuario-form .form-group input,
+.registro-usuario-form .form-group select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Roles: permitir quiebre de palabra y evitar que una pill larga fuerce overflow */
+.registro-usuario-form .role-checkbox {
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Forzar wrapping en roles si hay muchas */
+.registro-usuario-form .roles-checkboxes, .registro-usuario-form .roles-grid {
+  overflow: visible;
+  max-width: 100%;
+}
+
+/* Si el form se muestra en pantallas muy pequeñas, limitar su ancho e importancia visual */
+@media (max-width: 360px) {
+  .registro-usuario-form {
+    padding: 0.5rem;
+    margin: 0.25rem;
+  }
+
+  .registro-usuario-form .roles-grid {
+    grid-template-columns: 1fr;
+  }
+}

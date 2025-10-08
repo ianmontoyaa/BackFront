@@ -1,4 +1,4 @@
-/* Estilos específicos para InformesWizardStep3 - Resumen */
+
 .metric-svg-icon { display: inline-block; vertical-align: middle; width: 14px; height: 14px; margin-right: 4px; color: inherit; }
 .no-data-svg { display: inline-block; vertical-align: middle; width: 24px; height: 24px; color: inherit; }
 .step3-content {
@@ -7,7 +7,6 @@
   padding: 20px;
 }
 
-/* Resumen general del informe */
 .informe-summary {
   background: #fff;
   border: 1px solid #e2e8f0;
@@ -152,7 +151,6 @@
   letter-spacing: 0.5px;
 }
 
-/* Reducir separación debajo del header dentro de cada objetivo */
 .objective-block .project-detail-header {
   margin-bottom: 8px;
   padding-bottom: 8px;
@@ -272,21 +270,18 @@
   align-items: flex-start;
 }
 
-/* Contenedor que centra la card de error en el espacio disponible */
 .step3-error-center {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  /* Establecer min-height para que el centrado vertical tenga efecto en pantallas grandes
-     y dejar que en pantallas pequeñas el contenido se comporte de forma natural. */
   min-height: 220px;
   margin-bottom: 24px;
 }
 
 .step3-error-center .error-message {
-  margin: 0; /* quitar margin-bottom redundante dentro del centering */
-  max-width: 720px; /* evita que la card crezca demasiado en pantallas grandes */
+  margin: 0; 
+  max-width: 720px; 
   width: 100%;
 }
 
@@ -339,7 +334,7 @@
 .success-check-icon {
   width: 48px;
   height: 48px;
-  color: #16a34a; /* verde principal */
+  color: #16a34a;
 }
 
 .success-message h4 {
@@ -355,7 +350,6 @@
   line-height: 1.5;
 }
 
-/* Mensaje sin datos */
 .no-data-message {
   text-align: center;
   padding: 60px 20px;
@@ -381,7 +375,6 @@
   line-height: 1.5;
 }
 
-/* Sección de confirmación */
 .confirmation-section {
   background: #f0fff4;
   border: 1px solid #9ae6b4;
@@ -404,12 +397,10 @@
   line-height: 1.5;
 }
 
-/* Acciones del wizard */
 .wizard-actions .actions-right {
   margin-left: auto;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .step3-content {
     padding: 16px;

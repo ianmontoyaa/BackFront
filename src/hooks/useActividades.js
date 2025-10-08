@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { informesService } from '../services/informesService';
 import { validationUtils, dataUtils } from '../utils/informesUtils';
 
@@ -17,6 +17,10 @@ export const useActividades = (
   const [activityData, setActivityData] = useState(initialActivityData || {});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  // Refs para manejar notificaciones diferidas al padre
+  const pendingActivityNotification = useRef(false);
+  const pendingCargoNotification = useRef(false);
 
   // Cargar actividades cuando cambian los proyectos seleccionados
   useEffect(() => {
@@ -87,10 +91,8 @@ export const useActividades = (
         }
       };
 
-      // Notificar al componente padre
-      if (typeof onActivityDataChange === 'function') {
-        onActivityDataChange(next);
-      }
+      // Marcar que hay una notificación pendiente al padre
+      pendingActivityNotification.current = true;
 
       return next;
     });
@@ -109,29 +111,57 @@ export const useActividades = (
         return proyecto;
       });
       
-      // Notificar al componente padre para persistencia
-      if (typeof onCargoDataChange === 'function') {
-        const cargoDataForStorage = {};
-        updatedData.forEach(proyecto => {
-          const cargoFields = ['personal', 'papeleria', 'transporte', 'asesoria', 'materiales', 'otros'];
-          const hasCargoData = cargoFields.some(f => proyecto[f] !== undefined && proyecto[f] !== null && proyecto[f] !== '');
-          
-          if (hasCargoData) {
-            cargoDataForStorage[proyecto.proyectoId] = {};
-            cargoFields.forEach(f => {
-              if (proyecto[f] !== undefined && proyecto[f] !== null && proyecto[f] !== '') {
-                cargoDataForStorage[proyecto.proyectoId][f] = proyecto[f];
-              }
-            });
-          }
-        });
-        
-        onCargoDataChange(cargoDataForStorage);
-      }
+      // Marcar que hay una notificación pendiente al padre
+      pendingCargoNotification.current = true;
       
       return updatedData;
     });
   };
+
+  // useEffect para notificar al padre después del render cuando hay cambios pendientes
+  useEffect(() => {
+    if (pendingActivityNotification.current && typeof onActivityDataChange === 'function') {
+      try {
+        console.groupCollapsed('useActividades: notifying parent via onActivityDataChange (deferred)');
+        console.trace('Trace caller for onActivityDataChange (from effect)');
+        console.log('activityData keys:', Object.keys(activityData || {}));
+        console.groupEnd();
+      } catch (err) {}
+      
+      onActivityDataChange(activityData);
+      pendingActivityNotification.current = false;
+    }
+  }, [activityData, onActivityDataChange]);
+
+  useEffect(() => {
+    if (pendingCargoNotification.current && typeof onCargoDataChange === 'function') {
+      // Reconstruir datos de cargo para el padre
+      const cargoDataForStorage = {};
+      proyectosData.forEach(proyecto => {
+        const cargoFields = ['personal', 'papeleria', 'transporte', 'asesoria', 'materiales', 'otros'];
+        const hasCargoData = cargoFields.some(f => proyecto[f] !== undefined && proyecto[f] !== null && proyecto[f] !== '');
+        
+        if (hasCargoData) {
+          cargoDataForStorage[proyecto.proyectoId] = {};
+          cargoFields.forEach(f => {
+            if (proyecto[f] !== undefined && proyecto[f] !== null && proyecto[f] !== '') {
+              cargoDataForStorage[proyecto.proyectoId][f] = proyecto[f];
+            }
+          });
+        }
+      });
+      
+      try {
+        console.groupCollapsed('useActividades: notifying parent via onCargoDataChange (deferred)');
+        console.trace('Trace caller for onCargoDataChange (from effect)');
+        console.log('cargoDataForStorage keys:', Object.keys(cargoDataForStorage || {}));
+        console.groupEnd();
+      } catch (err) {}
+      
+      onCargoDataChange(cargoDataForStorage);
+      pendingCargoNotification.current = false;
+    }
+  }, [proyectosData, onCargoDataChange]);
 
   // Obtener el objetivo actual de un proyecto
   const getCurrentObjetivo = (proyecto) => {

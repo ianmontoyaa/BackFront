@@ -258,7 +258,7 @@ const proyectosService = {
         });
         return { success: true, data: response2.data };
       } catch (err2) {
-        console.error('❌ Error al guardar distribución de presupuesto:', err2);
+        console.error('Error al guardar distribución de presupuesto:', err2);
         const status = err2.response?.status;
         const body = err2.response?.data;
         return {
@@ -283,7 +283,7 @@ const proyectosService = {
       });
       return { success: true, data: response.data };
     } catch (error) {
-      console.error('❌ Error al obtener progreso del proyecto:', error);
+      console.error(' Error al obtener progreso del proyecto:', error);
       return {
         success: false,
         error: error.response?.data?.message || 'Error al obtener progreso del proyecto'
@@ -303,7 +303,7 @@ const proyectosService = {
       });
       return { success: true, data: response.data };
     } catch (error) {
-      console.error('❌ Error al obtener comparación de distribución de presupuesto:', error);
+      console.error('Error al obtener comparación de distribución de presupuesto:', error);
       return {
         success: false,
         error: error.response?.data?.message || 'Error al obtener comparación de distribución de presupuesto'

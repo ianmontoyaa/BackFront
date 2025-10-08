@@ -12,34 +12,24 @@ export const useInformeSubmission = (onFinish) => {
   const [submitError, setSubmitError] = useState(null);
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
-  const handleGenerateReport = async (informeData, proyectosData) => {
+  const handleGenerateReport = async (informeData, proyectosData, novedadesData = []) => {
     setIsSubmitting(true);
     setSubmitError(null);
     setSubmitSuccess(false);
 
     try {
-      const informeCompleto = transformToInformeCompleto(informeData, proyectosData);
-      
-      console.log('🔍 PAYLOAD COMPLETO:', JSON.stringify(informeCompleto, null, 2));
+      const informeCompleto = transformToInformeCompleto(informeData, proyectosData, novedadesData);
       
       // Permitir envío si hay actividades O si hay cargos de presupuesto
       const tieneActividades = informeCompleto.actividades.length > 0;
       const tieneCargosPresupuesto = informeCompleto.cargos.length > 0;
       
-      console.log('🔍 VALIDACIÓN:', { tieneActividades, tieneCargosPresupuesto });
-      
       if (!tieneActividades && !tieneCargosPresupuesto) {
         throw new Error('No hay actividades ni cargo de presupuesto para actualizar');
-      }
-      
-      // Si no hay actividades pero sí hay cargos, permitir envío
-      if (!tieneActividades && tieneCargosPresupuesto) {
-        console.log('📊 Enviando informe solo con cargos de presupuesto (sin actividades)');
       }
 
       const response = await submitInformeSemanal(informeCompleto);
       
-      console.log('Respuesta del servidor:', response);
       setSubmitSuccess(true);
       
       setTimeout(() => {

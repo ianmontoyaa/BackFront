@@ -40,7 +40,6 @@ const extractMonthlyDistribution = (formData) => {
   const rubros = ['personal', 'papeleria', 'transporte', 'asesoria', 'materiales', 'otros'];
   const distribucionMes = {};
   
-  console.log('🔍 DEBUG: Datos completos del formulario:', formData);
   
   // Obtener todos los meses posibles del proyecto
   const allMonths = generateMonthsBetweenDates(formData.fechaInicio, formData.fechaCierre);
@@ -52,7 +51,7 @@ const extractMonthlyDistribution = (formData) => {
     // Verificar si este rubro tiene presupuesto asignado
     const rubroTotal = parseFloat(unformatThousands(formData[rubro]) || 0);
     if (rubroTotal <= 0) {
-      return; // Skip este rubro si no tiene presupuesto
+      return; 
     }
     
     // Para cada mes del proyecto, inicializar con 0 si no existe
@@ -66,14 +65,12 @@ const extractMonthlyDistribution = (formData) => {
         ? Number(unformatThousands(rawValue) || 0)
         : 0;
       
-      console.log(`🔍 DEBUG: ${fieldName} -> rawValue: "${rawValue}" -> value: ${value}`);
       monthlyData[mesKey] = value;
       hasAnyMonthlyField = true;
     });
     
     // Agregar el rubro si tiene presupuesto asignado
     if (hasAnyMonthlyField) {
-      console.log(`🔍 DEBUG: Agregando rubro ${rubro}:`, monthlyData);
       distribucionMes[rubro] = monthlyData;
     }
   });

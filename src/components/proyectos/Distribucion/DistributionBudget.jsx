@@ -54,6 +54,7 @@ const DistributionBudget = ({ values, errors, onChange, isEditMode = false }) =>
         <div className="distribution-row">
           <FormInput
             label="Personal"
+            id="cp-personal"
             type="text"
             name="personal"
             value={values.personal}
@@ -65,6 +66,7 @@ const DistributionBudget = ({ values, errors, onChange, isEditMode = false }) =>
 
           <FormInput
             label="Papelería"
+            id="cp-papeleria"
             type="text"
             name="papeleria"
             value={values.papeleria}
@@ -76,6 +78,7 @@ const DistributionBudget = ({ values, errors, onChange, isEditMode = false }) =>
 
           <FormInput
             label="Transporte"
+            id="cp-transporte"
             type="text"
             name="transporte"
             value={values.transporte}
@@ -89,6 +92,7 @@ const DistributionBudget = ({ values, errors, onChange, isEditMode = false }) =>
         <div className="distribution-row">
           <FormInput
             label="Asesoría"
+            id="cp-asesoria"
             type="text"
             name="asesoria"
             value={values.asesoria}
@@ -100,6 +104,7 @@ const DistributionBudget = ({ values, errors, onChange, isEditMode = false }) =>
 
           <FormInput
             label="Materiales"
+            id="cp-materiales"
             type="text"
             name="materiales"
             value={values.materiales}
@@ -111,6 +116,7 @@ const DistributionBudget = ({ values, errors, onChange, isEditMode = false }) =>
 
           <FormInput
             label="Otros"
+            id="cp-otros"
             type="text"
             name="otros"
             value={values.otros}

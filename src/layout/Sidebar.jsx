@@ -6,7 +6,7 @@ import { useAuth } from "../context/AuthContextBase"
 import { usePermisos, ConditionalRender } from "../components/auth/RoleProtectedRoute"
 import { RECURSOS } from "../services/permisosService"
 import "./Sidebar.css"
-import { ReportsIcon, NotificationsIcon, ProjectsIcon } from "../components/common/Icons"
+import { ReportsIcon, NotificationsIcon, ProjectsIcon, UsersIcon } from "../components/common/Icons"
 import logo from "../assets/favicon.png"
 
 const Sidebar = ({ isCollapsed, onToggle, isMobile, isMobileOpen }) => {
@@ -87,11 +87,12 @@ const Sidebar = ({ isCollapsed, onToggle, isMobile, isMobileOpen }) => {
           {/* Proyectos - Solo si tiene permisos */}
           <ConditionalRender requiredPermission={RECURSOS.PROYECTOS}>
             <li className="nav-item">
-              <Link to="/proyectos" className={`nav-link ${isActiveRoute("/proyectos") ? "active" : ""}`}>
+              <Link to="/proyectos" className={`nav-link ${isActiveRoute("/proyectos") ? "active" : ""}`} title={isCollapsed ? 'Proyectos' : undefined} aria-label={isCollapsed ? 'Proyectos' : undefined}>
                 <span className="nav-icon">
                   <ProjectsIcon size={18} />
                 </span>
                 {!isCollapsed && <span className="nav-text">Proyectos</span>}
+                {isCollapsed && <span className="sidebar-tooltip">Proyectos</span>}
               </Link>
             </li>
           </ConditionalRender>
@@ -99,22 +100,37 @@ const Sidebar = ({ isCollapsed, onToggle, isMobile, isMobileOpen }) => {
           {/* Informes - Solo si tiene permisos */}
           <ConditionalRender requiredPermission={RECURSOS.INFORMES}>
             <li className="nav-item">
-              <Link to="/informes" className={`nav-link ${isActiveRoute("/informes") ? "active" : ""}`}>
+              <Link to="/informes" className={`nav-link ${isActiveRoute("/informes") ? "active" : ""}`} title={isCollapsed ? 'Informes' : undefined} aria-label={isCollapsed ? 'Informes' : undefined}>
                 <span className="nav-icon">
                   <ReportsIcon size={18} />
                 </span>
                 {!isCollapsed && <span className="nav-text">Informes</span>}
+                {isCollapsed && <span className="sidebar-tooltip">Informes</span>}
+              </Link>
+            </li>
+          </ConditionalRender>
+
+          {/* Usuarios - Solo para administradores */}
+          <ConditionalRender requiredPermission={RECURSOS.USUARIOS_CREAR}>
+            <li className="nav-item">
+              <Link to="/usuarios" className={`nav-link ${isActiveRoute("/usuarios") ? "active" : ""}`} title={isCollapsed ? 'Usuarios' : undefined} aria-label={isCollapsed ? 'Usuarios' : undefined}>
+                <span className="nav-icon">
+                  <UsersIcon size={18} />
+                </span>
+                {!isCollapsed && <span className="nav-text">Usuarios</span>}
+                {isCollapsed && <span className="sidebar-tooltip">Usuarios</span>}
               </Link>
             </li>
           </ConditionalRender>
 
           {/* Notificaciones - módulo accesible para todos los usuarios autenticados */}
           <li className="nav-item">
-            <Link to="/notificaciones" className={`nav-link ${isActiveRoute("/notificaciones") ? "active" : ""}`}>
+            <Link to="/notificaciones" className={`nav-link ${isActiveRoute("/notificaciones") ? "active" : ""}`} title={isCollapsed ? 'Notificaciones' : undefined} aria-label={isCollapsed ? 'Notificaciones' : undefined}>
               <span className="nav-icon">
                 <NotificationsIcon size={18} />
               </span>
               {!isCollapsed && <span className="nav-text">Notificaciones</span>}
+              {isCollapsed && <span className="sidebar-tooltip">Notificaciones</span>}
             </Link>
           </li>
         </ul>
@@ -122,7 +138,7 @@ const Sidebar = ({ isCollapsed, onToggle, isMobile, isMobileOpen }) => {
 
       {/* Footer del sidebar */}
       <div className="sidebar-footer">
-        <button className="logout-btn" onClick={handleLogout} title="Cerrar sesión">
+  <button className="logout-btn" onClick={handleLogout} title={isCollapsed ? 'Salir' : 'Cerrar sesión'} aria-label={isCollapsed ? 'Salir' : 'Cerrar sesión'}>
           <span className="logout-icon">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path
@@ -135,9 +151,10 @@ const Sidebar = ({ isCollapsed, onToggle, isMobile, isMobileOpen }) => {
             </svg>
           </span>
           {!isCollapsed && <span className="logout-text">Salir</span>}
+          {isCollapsed && <span className="sidebar-tooltip">Salir</span>}
         </button>
 
-        {!isCollapsed && <div className="legal-footer">© 2025 Cotecmar</div>}
+        {!isCollapsed && <div className="legal-footer">© {new Date().getFullYear()} Cotecmar</div>}
       </div>
     </div>
   )

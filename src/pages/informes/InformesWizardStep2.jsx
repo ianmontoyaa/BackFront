@@ -10,6 +10,7 @@ import BudgetChargeDistribution from '../../components/informes/BudgetChargeDist
 import '../../components/informes/BudgetChargeDistribution.css';
 import { ConditionalRender } from '../../components/auth/RoleProtectedRoute';
 import { CARGOS } from '../../services/permisosService';
+import NovedadInput from '../../components/informes/NovedadInput';
 
 const InformesWizardStep2 = ({ 
   selectedProjects, 
@@ -19,7 +20,9 @@ const InformesWizardStep2 = ({
   initialActivityData = {}, 
   initialCargoData = {}, 
   onActivityDataChange, 
-  onCargoDataChange 
+  onCargoDataChange,
+  initialNovedadesData = {}, // mapa { actividadId: novedad }
+  onNovedadesChange // callback para persistir novedades en el padre
 }) => {
   const {
     proyectosData,
@@ -36,9 +39,85 @@ const InformesWizardStep2 = ({
 
   useNumericInputs();
   const [showValidation, setShowValidation] = useState(false);
+  // novedadesData como mapa { [actividadId]: novedadObj }
+  const normalizeInitialNovedades = (input) => {
+    if (!input) return {};
+    // Si viene como array, convertir a mapa por idActividadObj
+    if (Array.isArray(input)) {
+      const map = {};
+      input.forEach(n => {
+        if (n && (n.idActividadObj || n.idActividadObj === 0)) map[n.idActividadObj] = n;
+      });
+      return map;
+    }
+    // Si ya es un objeto/mapa, retornarlo
+    if (typeof input === 'object') return input;
+    return {};
+  };
+
+  const [novedadesData, setNovedadesData] = useState(() => normalizeInitialNovedades(initialNovedadesData));
 
   const currentWeek = getCurrentWeek();
   const { horasMaximas, loading: loadingHoras, error: errorHoras, validarHorasTotales } = useSemanasHoras(currentWeek);
+
+  // Función para manejar cambios en las novedades
+  const handleNovedadChange = (actividadId, novedadData) => {
+    setNovedadesData(prev => {
+      const next = {
+        ...prev,
+        [actividadId]: novedadData
+      };
+      // Notificar al padre para persistencia si se pasó el callback
+      onNovedadesChange && onNovedadesChange(next);
+      return next;
+    });
+  };
+
+  // Función para calcular el porcentaje total de una actividad
+  const calculateTotalPercentage = (actividad, datos) => {
+    const porcentajeActual = actividad.porCumplido || 0;
+    const avanceAdicional = parseFloat(datos.avance || 0);
+    return porcentajeActual + avanceAdicional;
+  };
+
+  // Función para manejar cambios en los inputs de actividad con validación en tiempo real
+  const handleActivityInputChange = (actividadId, field, value) => {
+    setShowValidation(false);
+    handleActivityDataChange(actividadId, field, value);
+  };
+
+  // Función para validar si se debe mostrar novedad cuando cambia el focus
+  const handleInputBlur = (actividad) => {
+    const datos = activityData[actividad.id] || {};
+    const porcentajeTotal = calculateTotalPercentage(actividad, datos);
+    
+    // Mostrar novedad solo cuando el porcentaje total < 100%
+    if (porcentajeTotal < 100) {
+      const hasAvance = datos.avance !== undefined && datos.avance !== null && String(datos.avance).trim() !== '' && !Number.isNaN(parseFloat(datos.avance));
+      const avanceNumeric = hasAvance ? parseFloat(datos.avance) : 0;
+      
+      // Si hay avance reportado y no existe novedad, crear una novedad vacía para activar el componente
+      if (avanceNumeric > 0 && !novedadesData[actividad.id]) {
+        handleNovedadChange(actividad.id, {
+          idActividadObj: actividad.id,
+          descripcion: '',
+          semana: currentWeek,
+          estado: 'ACTIVO'
+        });
+      }
+    } else {
+      // Si el porcentaje total >= 100%, remover la novedad si existe
+      if (novedadesData[actividad.id]) {
+        setNovedadesData(prev => {
+          const newData = { ...prev };
+          delete newData[actividad.id];
+          // Notificar al padre
+          onNovedadesChange && onNovedadesChange(newData);
+          return newData;
+        });
+      }
+    }
+  };
 
   const handleNext = () => {
 
@@ -50,12 +129,42 @@ const InformesWizardStep2 = ({
       requirePair: true,
       horasMaximas: horasMaximas
     });
-    if (hasErrors) return;
+    
+  // Validar novedades obligatorias para actividades con porcentaje total < 100% y avance reportado
+    let hasNovedadErrors = false;
+    
+    // Recorrer todas las actividades para verificar si necesitan novedad
+    proyectosData.forEach(proyecto => {
+      const objetivoActual = getCurrentObjetivo(proyecto);
+      if (objetivoActual) {
+        objetivoActual.actividades.forEach(actividad => {
+          const datos = activityData[actividad.id] || {};
+          const porcentajeTotal = calculateTotalPercentage(actividad, datos);
+          const hasAvance = datos.avance !== undefined && datos.avance !== null && String(datos.avance).trim() !== '' && !Number.isNaN(parseFloat(datos.avance));
+          const avanceNumeric = hasAvance ? parseFloat(datos.avance) : 0;
+          
+          // Solo validar novedad si porcentaje total < 100% y hay avance
+          if (porcentajeTotal < 100 && avanceNumeric > 0) {
+            const novedad = novedadesData[actividad.id];
+            if (!novedad || !novedad.descripcion || novedad.descripcion.trim() === '') {
+              hasNovedadErrors = true;
+            }
+          }
+        });
+      }
+    });
+    
+    if (hasErrors || hasNovedadErrors) return;
 
     // Si no hay errores, limpiamos el estado de validación y avanzamos
     setShowValidation(false);
     const informeData = processDataForNext();
-    onNext({ informeData, proyectosData });
+    
+    // Preparar novedades para envío - solo las que están completas
+    const novedadesParaEnvio = Object.values(novedadesData || {})
+      .filter(novedad => novedad && novedad.descripcion && novedad.descripcion.trim() !== '');
+    
+    onNext({ informeData, proyectosData, novedades: novedadesParaEnvio });
   };
 
   if (loading) {
@@ -154,8 +263,13 @@ const InformesWizardStep2 = ({
                       // determinar si los campos tienen valor real (no undefined/null/"")
                       const hasHoras = datos.horas !== undefined && datos.horas !== null && String(datos.horas).trim() !== '' && !Number.isNaN(parseFloat(datos.horas));
                       const hasAvance = datos.avance !== undefined && datos.avance !== null && String(datos.avance).trim() !== '' && !Number.isNaN(parseFloat(datos.avance));
-                      const avanceNumeric = hasAvance ? parseFloat(datos.avance) : null;
+                      const avanceNumeric = hasAvance ? parseFloat(datos.avance) : 0;
                       const avanceExcede = hasAvance && avanceNumeric > avanceMaximo;
+                      
+                      // Calcular porcentaje total para determinar si mostrar novedad
+                      const porcentajeTotal = calculateTotalPercentage(actividad, datos);
+                      // Mostrar novedad solo cuando porcentaje total < 100% Y hay avance reportado
+                      const requiereNovedad = (porcentajeTotal < 100 && avanceNumeric > 0) || novedadesData[actividad.id];
 
                       return (
                       <div key={actividad.id} className={`actividad-card ${estaCompleta ? 'completed' : ''}`}>
@@ -188,10 +302,10 @@ const InformesWizardStep2 = ({
                               step="0.5"
                               placeholder="0"
                               value={datos.horas || ''}
-                              onChange={(e) => { setShowValidation(false); handleActivityDataChange(actividad.id, 'horas', e.target.value); }}
+                              onChange={(e) => handleActivityInputChange(actividad.id, 'horas', e.target.value)}
+                              onBlur={() => handleInputBlur(actividad)}
                               className={`form-input ${estaCompleta ? 'disabled' : ''} ${(showValidation && hasHoras && !hasAvance) ? 'input-error' : ''}`}
                               onWheel={(e) => e.currentTarget.blur()}
-                                onFocus={(e) => { const v = e.target.value || ''; const len = v.length; if (e.target.setSelectionRange) { requestAnimationFrame(() => e.target.setSelectionRange(len, len)); } }}
                               disabled={estaCompleta}
                             />
                             {showValidation && hasHoras && !hasAvance && (
@@ -209,10 +323,10 @@ const InformesWizardStep2 = ({
                                 max={avanceMaximo}
                                 placeholder="0"
                                 value={datos.avance || ''}
-                                onChange={(e) => { setShowValidation(false); handleActivityDataChange(actividad.id, 'avance', e.target.value); }}
+                                onChange={(e) => handleActivityInputChange(actividad.id, 'avance', e.target.value)}
+                                onBlur={() => handleInputBlur(actividad)}
                                 className={`form-input ${estaCompleta ? 'disabled' : ''} ${(showValidation && (avanceExcede || (hasAvance && !hasHoras))) ? 'input-error' : ''}`}
                                 onWheel={(e) => e.currentTarget.blur()}
-                                onFocus={(e) => { const v = e.target.value || ''; const len = v.length; if (e.target.setSelectionRange) { requestAnimationFrame(() => e.target.setSelectionRange(len, len)); } }}
                                 disabled={estaCompleta}
                               />
                               <span className="input-suffix">%</span>
@@ -227,6 +341,17 @@ const InformesWizardStep2 = ({
                           </div>
                           </div>
                         </div>
+                        
+                        {/* Componente de novedad - solo se muestra cuando hay avance reportado */}
+                        {requiereNovedad && (
+                          <NovedadInput
+                            actividadId={actividad.id}
+                            semana={currentWeek}
+                            onChange={(novedadData) => handleNovedadChange(actividad.id, novedadData)}
+                            value={novedadesData[actividad.id]}
+                            showValidation={showValidation}
+                          />
+                        )}
                       </div>
                     )})}
                   </div>

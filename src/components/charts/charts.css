@@ -48,6 +48,15 @@
   color: #1e293b;
 }
 
+.chart-subtitle {
+  text-align: center;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 /* Contenedor específico para el gráfico comparativo de barras */
 .comparison-chart-container {
   width: 100%;

@@ -204,17 +204,17 @@ const MonthlyDistribution = ({
 
                   return (
                     <div key={month.key} className="month-input">
-                      <label htmlFor={fieldName}>{month.label}</label>
-                      <input
-                        type="text"
-                        id={fieldName}
-                        name={fieldName}
-                        value={value}
-                        onChange={(e) => handleMonthlyChange(rubro.key, month.key, e.target.value)}
-                        className={hasError ? 'error' : ''}
-                        placeholder="0"
-                        inputMode="numeric"
-                      />
+                          <label htmlFor={`cp-${fieldName}`}>{month.label}</label>
+                          <input
+                            type="text"
+                            id={`cp-${fieldName}`}
+                            name={fieldName}
+                            value={value}
+                            onChange={(e) => handleMonthlyChange(rubro.key, month.key, e.target.value)}
+                            className={hasError ? 'error' : ''}
+                            placeholder="0"
+                            inputMode="numeric"
+                          />
                       {hasError && <span className="error-message">{hasError}</span>}
                     </div>
                   );

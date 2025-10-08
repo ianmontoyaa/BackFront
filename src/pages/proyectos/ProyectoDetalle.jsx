@@ -247,24 +247,24 @@ const ProyectoDetalle = () => {
           )}
         </div>
 
-        <div className="info-section">
-          <h2 className="section-title">Información General</h2>
-          <div className="info-grid">
-            <div className="info-item">
-              <span className="info-label">Departamento</span>
-              <span className="info-value">{proyecto.departamento}</span>
+        <div className="dp-info-section">
+          <h2 className="dp-section-title">Información General</h2>
+          <div className="dp-info-grid">
+            <div className="dp-info-item">
+              <span className="dp-info-label">Departamento</span>
+              <span className="dp-info-value">{proyecto.departamento}</span>
             </div>
-            <div className="info-item">
-              <span className="info-label">Gerencia</span>
-              <span className="info-value">{proyecto.gerencia}</span>
+            <div className="dp-info-item">
+              <span className="dp-info-label">Gerencia</span>
+              <span className="dp-info-value">{proyecto.gerencia}</span>
             </div>
-            <div className="info-item">
-              <span className="info-label">Fecha Inicio</span>
-              <span className="info-value">{formatDate(proyecto.fechaInicio)}</span>
+            <div className="dp-info-item">
+              <span className="dp-info-label">Fecha Inicio</span>
+              <span className="dp-info-value">{formatDate(proyecto.fechaInicio)}</span>
             </div>
-            <div className="info-item">
-              <span className="info-label">Fecha Cierre</span>
-              <span className="info-value">{formatDate(proyecto.fechaCierre)}</span>
+            <div className="dp-info-item">
+              <span className="dp-info-label">Fecha Cierre</span>
+              <span className="dp-info-value">{formatDate(proyecto.fechaCierre)}</span>
             </div>
           </div>
         </div>
@@ -290,10 +290,11 @@ const ProyectoDetalle = () => {
               </button>
             </div>
           </div>
-          <div className={`chart-split ${layoutMode === 'half' ? 'half' : 'expanded'}`}>
+          <div className={`chart-split ${layoutMode === 'half' ? 'half' : 'expanded'}`} key={layoutMode}>
             <div className="chart-left">
               {distributionComparison || budgetDistribution ? (
                 <BudgetDistributionSwitcher
+                  key={`left-${layoutMode}`}
                   comparisonData={distributionComparison}
                   distribucionMesResponse={budgetDistribution?.distribucionMesResponse}
                   proyecto={{ fechaInicio: proyecto.fechaInicio, fechaCierre: proyecto.fechaCierre }}
@@ -309,7 +310,7 @@ const ProyectoDetalle = () => {
             </div>
             <div className="chart-right">
               {progressSeries && progressSeries.labels.length > 0 ? (
-                <ProjectProgressChart series={progressSeries} title="Avance del Proyecto" isExpanded={layoutMode === 'expanded'} />
+                <ProjectProgressChart key={`right-${layoutMode}`} series={progressSeries} title="Avance del Proyecto" isExpanded={layoutMode === 'expanded'} />
               ) : (
                 <div className="placeholder">
                   <h4>Sin datos de avances</h4>

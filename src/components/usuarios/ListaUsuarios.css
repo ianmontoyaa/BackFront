@@ -1,0 +1,561 @@
+/* Complete redesign with modern, clean aesthetic */
+/* Estilos para el componente de lista de usuarios */
+.lista-usuarios {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.lista-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.header-title h2 {
+  color: #1a1a1a;
+  font-size: 3rem; /* título aún más grande */
+  font-weight: 700;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: -0.02em;
+}
+
+.header-title p {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin: 0;
+  font-weight: 400;
+}
+
+.btn-create,
+.btn-create-usuario {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem; 
+  margin-top: 1.6rem; 
+}
+
+.lista-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+/* Separar tabla del bloque de filtros/buscador */
+.table-wrapper {
+  margin-top: 1rem;
+}
+
+.filter-group {
+  flex: 1 1 auto;
+  min-width: 0; 
+  max-width: none;
+}
+
+.search-input,
+.filter-select {
+  box-sizing: border-box; 
+  width: 100%;
+  max-width: none; 
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  transition: all 0.2s ease;
+  background: #ffffff;
+  color: #1a1a1a;
+}
+
+.search-input:focus,
+.filter-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.08);
+}
+
+.search-input::placeholder {
+  color: #9ca3af;
+}
+
+.loading-container,
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #f3f4f6;
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 1.5rem;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.error-container .error-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+.error-container h3 {
+  color: #ef4444;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.error-container p {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.btn-retry {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.875rem 1.75rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.btn-retry:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 2rem;
+  text-align: center;
+  background: #fafafa;
+  border-radius: 16px;
+  border: 2px dashed #d1d5db;
+}
+
+.empty-icon {
+  font-size: 4.5rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.4;
+}
+
+.empty-state h3 {
+  color: #374151;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.empty-state p {
+  color: #6b7280;
+  margin-bottom: 2rem;
+  max-width: 450px;
+  line-height: 1.6;
+}
+
+/* Modern card grid with responsive layout */
+.usuarios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.75rem;
+}
+
+/* Tabla empresarial compacta */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.usuarios-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  font-size: 0.9rem;
+  color: #0f172a;
+}
+
+.usuarios-table thead th {
+  text-align: center;
+  padding: 0.6rem 0.75rem;
+  background: linear-gradient(90deg, #f3f4f6, #ffffff);
+  border-bottom: 1px solid #e6e6e6;
+  font-weight: 700;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.usuarios-table tbody tr:nth-child(even) {
+  background: #fbfbfb;
+}
+
+.usuarios-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #f1f1f1;
+  vertical-align: middle;
+}
+
+/* Acciones */
+.usuarios-table th:last-child,
+.usuarios-table td.cell-actions {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cell-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.12s ease-in-out;
+}
+
+.icon-btn .icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* Forzar stroke inherit y color base para que los SVG sean visibles */
+.icon-btn {
+  color: #374151; /* stroke por defecto cuando SVG usa currentColor */
+}
+
+.icon-btn .icon path {
+  stroke: currentColor; /* asegurar que el trazo use el color del botón */
+}
+
+/* Estilos para la imagen SVG (fallback) */
+.icon-img {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+}
+
+.icon-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+
+.icon-btn.edit:hover {
+  color: #2563eb;
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+.icon-btn.delete:hover {
+  color: #dc2626;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.role-pill {
+  display: inline-block;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-right: 0.35rem;
+}
+
+.role-pill.admin,
+.role-pill.tecnico,
+.role-pill.presupuestal,
+.role-pill.gestor,
+.role-pill.monitor {
+  background-color: #f3f4f6; /* neutro */
+  color: #374151; /* gris oscuro */
+}
+
+/* Clase de la tabla: colores suaves por rol (más distintivos que la paleta del formulario) */
+.role-pill-table {
+  display: inline-block;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-right: 0.35rem;
+}
+
+.role-pill-table.admin { background-color: #fff7e6; color: #7a4b12; }
+.role-pill-table.tecnico { background-color: #e8f1ff; color: #0f4aa3; }
+.role-pill-table.presupuestal { background-color: #e9f7ef; color: #0f6b45; }
+.role-pill-table.gestor { background-color: #eef2ff; color: #1f2e8a; }
+.role-pill-table.monitor { background-color: #fff2f6; color: #9b1550; }
+
+/* compact header/padding adjustments */
+.lista-header { margin-bottom: 0.75rem; }
+.lista-filters { margin-bottom: 0.6rem; }
+
+/* Clean card design with soft shadows and rounded corners */
+.usuario-card {
+  background: #ffffff;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.usuario-card:hover {
+  border-color: #e0e0e0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px);
+}
+
+/* Header section with prominent name */
+.usuario-header {
+  padding: 1.5rem 1.5rem 1rem;
+  background: linear-gradient(to bottom, #fafafa, #ffffff);
+}
+
+.usuario-nombre-completo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+/* Body section with clean info rows */
+.usuario-body {
+  padding: 0 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  flex: 1;
+}
+
+.usuario-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.info-label {
+  color: #6b7280;
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.info-value {
+  color: #1a1a1a;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: right;
+  flex: 1;
+}
+
+/* Soft colored badges for roles */
+.roles-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.role-badge {
+  padding: 0.375rem 0.875rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: all 0.2s ease;
+}
+
+.role-badge.admin,
+.role-badge.tecnico,
+.role-badge.presupuestal,
+.role-badge.gestor,
+.role-badge.monitor {
+  background-color: #f3f4f6; /* neutro */
+  color: #374151;
+}
+
+.role-badge.default {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+/* Highlighted footer section for payment */
+.usuario-footer {
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pago-label {
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pago-valor {
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.btn-primary {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.875rem 1.75rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+/* Botón "Nuevo Usuario" más compacto */
+.btn-primary.btn-create,
+.btn-primary.btn-create-usuario {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  border-radius: 8px;
+}
+
+.btn-primary:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .lista-usuarios {
+    padding: 1.25rem;
+  }
+
+  .lista-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-title h2 {
+    font-size: 1.75rem;
+  }
+
+  /* ajustar margen del botón en pantallas pequeñas */
+  .btn-create {
+    margin-top: 0.4rem;
+  }
+
+  /* En pantallas pequeñas, centrar encabezados de tabla para mejor legibilidad */
+  .usuarios-table thead th {
+    text-align: center;
+  }
+
+  .lista-filters {
+    flex-direction: column;
+  }
+
+  .filter-group {
+    min-width: auto;
+  }
+
+  .usuarios-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .usuario-nombre-completo {
+    font-size: 1.125rem;
+  }
+
+  .pago-valor {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .lista-usuarios {
+    padding: 1rem;
+  }
+
+  .usuario-header {
+    padding: 1.25rem 1.25rem 0.875rem;
+  }
+
+  .usuario-body {
+    padding: 0 1.25rem 0.875rem;
+  }
+
+  .usuario-footer {
+    padding: 0.875rem 1.25rem;
+  }
+
+  .header-title h2 {
+    font-size: 1.5rem;
+  }
+
+  .empty-state {
+    padding: 3rem 1.5rem;
+  }
+
+  .empty-icon {
+    font-size: 3.5rem;
+  }
+
+  .usuario-info-row {
+    flex-direction: column;
+    gap: 0.375rem;
+    align-items: flex-start;
+  }
+
+  .info-value {
+    text-align: left;
+  }
+
+  .roles-container {
+    justify-content: flex-start;
+  }
+}

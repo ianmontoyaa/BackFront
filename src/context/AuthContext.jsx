@@ -22,7 +22,7 @@ export const AuthProvider = ({ children }) => {
           dispatch({ type: 'LOGOUT' });
         }
       } catch (error) {
-        console.error('❌ Error verificando autenticación:', error);
+        console.error('Error verificando autenticación:', error);
         await authService.logout();
         localStorage.removeItem('authToken');
         localStorage.removeItem('refreshToken');

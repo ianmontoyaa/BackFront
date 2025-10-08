@@ -11,6 +11,8 @@ const InformesWizard = () => {
   const [proyectosData, setProyectosData] = useState([]);
   const [savedActivityData, setSavedActivityData] = useState({});
   const [savedCargoData, setSavedCargoData] = useState({});
+  // Guardamos las novedades como un mapa { [actividadId]: novedadObj } para persistencia entre pasos
+  const [novedadesData, setNovedadesData] = useState({});
 
   // Cargar datos de cargo guardados al montar el componente
   useEffect(() => {
@@ -27,6 +29,10 @@ const InformesWizard = () => {
 
   // Guardar datos de cargo cuando cambien
   const handleCargoDataChange = (newCargoData) => {
+    console.groupCollapsed('InformesWizard: handleCargoDataChange invoked');
+    console.trace('Trace caller for handleCargoDataChange');
+    console.log('newCargoData snapshot keys:', Object.keys(newCargoData || {}));
+    console.groupEnd();
     setSavedCargoData(newCargoData);
     localStorage.setItem('informes-cargo-data', JSON.stringify(newCargoData));
   };
@@ -52,10 +58,26 @@ const InformesWizard = () => {
       setProyectosData(data.proyectosData);
     }
     
+    // Capturar novedades si fueron enviadas desde Step2 (data.novedades viene como array)
+    if (data && data.novedades) {
+      // Convertir array a mapa por idActividadObj para persistir y poder reinyectar en Step2
+      const map = {};
+      data.novedades.forEach(n => {
+        if (n && (n.idActividadObj || n.idActividadObj === 0)) {
+          map[n.idActividadObj] = n;
+        }
+      });
+      setNovedadesData(map);
+    }
+    
     setCurrentStep(3);
   };
 
   const handleActivityDataChange = (newActivityData) => {
+    console.groupCollapsed('InformesWizard: handleActivityDataChange invoked');
+    console.trace('Trace caller for handleActivityDataChange');
+    console.log('newActivityData snapshot keys:', Object.keys(newActivityData || {}));
+    console.groupEnd();
     setSavedActivityData(newActivityData);
   };
 
@@ -72,6 +94,7 @@ const InformesWizard = () => {
     setInformeData([]);
     setProyectosData([]);
     setSavedCargoData({});
+    setNovedadesData([]);
     // Limpiar datos de cargo del localStorage
     localStorage.removeItem('informes-cargo-data');
   };
@@ -126,6 +149,8 @@ const InformesWizard = () => {
             onCancel={handleCancel}
             initialActivityData={savedActivityData}
             initialCargoData={savedCargoData}
+            initialNovedadesData={novedadesData}
+            onNovedadesChange={(newNovedades) => setNovedadesData(newNovedades)}
             onActivityDataChange={handleActivityDataChange}
             onCargoDataChange={handleCargoDataChange}
           />
@@ -135,6 +160,7 @@ const InformesWizard = () => {
             informeData={informeData}
             proyectosData={proyectosData}
             selectedProjects={selectedProjects}
+            novedadesData={Object.values(novedadesData || {})}
             onFinish={handleFinish}
             onBack={handleBack}
             onCancel={handleCancel}

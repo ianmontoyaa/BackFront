@@ -29,25 +29,40 @@ export const validateObjetivoNombres = (objetivos = []) => {
 
 // Valida suma de pesos de objetivos <= 100
 // Retorna string de error o ''
-export const validateSumaPesosObjetivos = (objetivos = []) => {
+// Requiere que la suma de los pesos de los objetivos sea aproximadamente 100
+// Retorna string de error o ''
+export const validateSumaPesosObjetivos = (objetivos = [], tolerance = 0.1) => {
 	const sum = objetivos.reduce((acc, o) => {
 		const v = parseFloat(o.peso);
 		return acc + (Number.isFinite(v) ? v : 0);
 	}, 0);
-	return sum > 100 ? 'La suma de los pesos de los objetivos no puede ser mayor a 100' : '';
+	// Permitir una pequeña tolerancia para errores de punto flotante
+	if (Math.abs(sum - 100) > tolerance) {
+		return `La suma de los pesos de los objetivos debe ser 100 (actual: ${sum.toFixed(1)}%)`;
+	}
+	return '';
 };
 
 // Valida suma de pesos de actividades por objetivo <= 100
 // Retorna mapa { [objetivoId]: 'mensaje' }
-export const validateSumaPesosActividadesPorObjetivo = (objetivos = []) => {
+// Requiere que la suma de los pesos de las actividades por objetivo sea aproximadamente 100
+// Retorna mapa { [objetivoId]: 'mensaje' }
+export const validateSumaPesosActividadesPorObjetivo = (objetivos = [], tolerance = 0.1) => {
 	const map = {};
 	objetivos.forEach(o => {
-		const sum = (o.actividades || []).reduce((acc, a) => {
+		const actividades = o.actividades || [];
+		// Si no hay actividades en el objetivo, no validar suma (permitir objetivos vacíos)
+		if (actividades.length === 0) {
+			return;
+		}
+
+		const sum = actividades.reduce((acc, a) => {
 			const v = parseFloat(a.peso);
 			return acc + (Number.isFinite(v) ? v : 0);
 		}, 0);
-		if (sum > 100) {
-			map[o.id] = 'La suma de los pesos de las actividades no puede ser mayor a 100';
+
+		if (Math.abs(sum - 100) > tolerance) {
+			map[o.id] = `La suma de los pesos de las actividades debe ser 100 (actual: ${sum.toFixed(1)}%)`;
 		}
 	});
 	return map;
@@ -62,12 +77,12 @@ export const validateStep2 = (objetivos = []) => {
 	const nameErrors = validateObjetivoNombres(objetivos);
 	Object.assign(errors, nameErrors);
 
-	// Error global de suma de pesos de objetivos
-	const objetivosPesoErr = validateSumaPesosObjetivos(objetivos);
+	// Error global de suma de pesos de objetivos (usar tolerancia razonable)
+	const objetivosPesoErr = validateSumaPesosObjetivos(objetivos, 0.1);
 	if (objetivosPesoErr) errors.pesoObjetivos = objetivosPesoErr;
 
 	// Errores de suma de pesos de actividades por objetivo
-	const actMap = validateSumaPesosActividadesPorObjetivo(objetivos);
+	const actMap = validateSumaPesosActividadesPorObjetivo(objetivos, 0.1);
 	Object.entries(actMap).forEach(([id, msg]) => {
 		errors[id] = { ...(errors[id] || {}), actividades: msg };
 	});

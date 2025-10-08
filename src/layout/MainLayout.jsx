@@ -46,11 +46,11 @@ const MainLayout = ({ children }) => {
     const path = location.pathname
     if (path.startsWith("/proyectos")) return "Proyectos"
     if (path.startsWith("/informes/gecti")) return "Informe GECTI"
-    if (path.startsWith("/informes/dedee")) return "Informe DEDEE"
-    if (path.startsWith("/informes/dgdb")) return "Informe DGDB"
+    if (path.startsWith("/informes/deide")) return "Informe DEIDE"
     if (path.startsWith("/informes")) return "Informes"
     if (path.startsWith("/notificaciones")) return "Notificaciones"
     if (path.startsWith("/inicio")) return "Inicio"
+    if (path.startsWith("/usuarios")) return "Usuarios"
     return "Panel"
   }, [location.pathname])
 

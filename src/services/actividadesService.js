@@ -41,30 +41,8 @@ export const actividadesService = {
 
       return response.data;
     } catch (error) {
-      if (error.code === 'ERR_NETWORK') {
-        console.warn('No se puede conectar al servidor. Funcionando en modo offline.');
-      } else if (error.response?.status === 404) {
-        console.warn('Endpoint /api/actividades/names no encontrado. Funcionando en modo offline.');
-      } else if (error.response?.status === 500) {
-        console.warn('Error del servidor al obtener actividades. Funcionando en modo offline.');
-      } else {
-        console.warn('Error al obtener actividades:', error.message);
-      }
-      
-      // Retornar datos mock para testing cuando la API no esté disponible
-      console.warn('Usando datos mock para actividades debido a error en API');
-      return [
-        { nombre: 'Análisis de requerimientos' },
-        { nombre: 'Diseño de arquitectura' },
-        { nombre: 'Desarrollo de software' },
-        { nombre: 'Pruebas unitarias' },
-        { nombre: 'Pruebas de integración' },
-        { nombre: 'Documentación técnica' },
-        { nombre: 'Revisión de código' },
-        { nombre: 'Implementación en producción' },
-        { nombre: 'Mantenimiento y soporte' },
-        { nombre: 'Capacitación de usuarios' }
-      ];
+      console.warn('Error al obtener nombres de actividades, devolviendo arreglo vacío:', error?.message || error);
+      return [];
     }
   }
 };

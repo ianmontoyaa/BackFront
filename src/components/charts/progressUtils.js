@@ -1,4 +1,65 @@
 // Utilidades para el gráfico de progreso del proyecto
+
+// Función de interpolación suave usando spline cúbica simplificada
+const smoothInterpolation = (points, targetLabels) => {
+  if (points.length < 2) return points;
+  
+  const result = new Array(targetLabels.length).fill(null);
+  
+  // Mapear puntos conocidos por índice en targetLabels
+  const knownPoints = [];
+  points.forEach(point => {
+    const idx = targetLabels.findIndex(label => label === point.label);
+    if (idx !== -1) {
+      knownPoints.push({ idx, value: point.value });
+    }
+  });
+  
+  // Si tenemos menos de 2 puntos conocidos, usar interpolación lineal simple
+  if (knownPoints.length < 2) {
+    knownPoints.forEach(p => result[p.idx] = p.value);
+    return result;
+  }
+  
+  // Ordenar puntos por índice
+  knownPoints.sort((a, b) => a.idx - b.idx);
+  
+  // Interpolación cúbica entre puntos conocidos
+  for (let i = 0; i < knownPoints.length - 1; i++) {
+    const p1 = knownPoints[i];
+    const p2 = knownPoints[i + 1];
+    
+    // Calcular derivadas para suavidad (aproximación simple)
+    const p0 = knownPoints[i - 1] || { idx: p1.idx - (p2.idx - p1.idx), value: p1.value };
+    const p3 = knownPoints[i + 2] || { idx: p2.idx + (p2.idx - p1.idx), value: p2.value };
+    
+    const dx1 = p1.idx - p0.idx || 1;
+    const dx2 = p2.idx - p1.idx || 1;
+    const dx3 = p3.idx - p2.idx || 1;
+    
+    const d1 = (p2.value - p0.value) / (dx1 + dx2);
+    const d2 = (p3.value - p1.value) / (dx2 + dx3);
+    
+    // Interpolar todos los puntos entre p1 e p2
+    for (let idx = p1.idx; idx <= p2.idx; idx++) {
+      const t = (idx - p1.idx) / (p2.idx - p1.idx);
+      const t2 = t * t;
+      const t3 = t2 * t;
+      
+      // Interpolación hermite cúbica
+      const h1 = 2*t3 - 3*t2 + 1;
+      const h2 = -2*t3 + 3*t2;
+      const h3 = t3 - 2*t2 + t;
+      const h4 = t3 - t2;
+      
+      const value = h1 * p1.value + h2 * p2.value + h3 * d1 * dx2 + h4 * d2 * dx2;
+      result[idx] = Number(Math.max(0, Math.min(100, value)).toFixed(2));
+    }
+  }
+  
+  return result;
+};
+
 export const toISODate = (d) => {
   if (!(d instanceof Date)) d = new Date(d);
   const tz = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -197,22 +258,42 @@ export const buildProgressSeries = (proj, progress) => {
       }
     }
 
-    // Construir lista de anclas (índice, valor) para interpolar entre ellas
-    const anchors = [];
+    // Construir lista de puntos conocidos para interpolación suave
+    const realPoints = [];
     for (let i = 0; i < labels.length; i++) {
-      if (real[i] != null) anchors.push({ i, v: Number(real[i]) });
+      if (real[i] != null) {
+        realPoints.push({ label: labels[i], value: Number(real[i]) });
+      }
     }
 
-    // Interpolar linealmente entre cada par de anclas consecutivas
-    if (anchors.length > 1) {
-      for (let a = 0; a < anchors.length - 1; a++) {
-        const left = anchors[a];
-        const right = anchors[a + 1];
-        const span = right.i - left.i;
-        if (span <= 0) continue;
-        for (let k = left.i; k <= right.i; k++) {
-          const frac = (k - left.i) / span;
-          real[k] = Number((left.v + frac * (right.v - left.v)).toFixed(2));
+    // Usar interpolación suave si tenemos suficientes puntos
+    if (realPoints.length >= 2) {
+      const smoothReal = smoothInterpolation(realPoints, labels);
+      // Mantener solo los puntos reportados originales y la interpolación suave
+      for (let i = 0; i < labels.length; i++) {
+        if (smoothReal[i] !== null) {
+          real[i] = smoothReal[i];
+        }
+      }
+    } else {
+      // Fallback a interpolación lineal para pocos puntos
+      // Construir lista de anclas (índice, valor) para interpolar entre ellas
+      const anchors = [];
+      for (let i = 0; i < labels.length; i++) {
+        if (real[i] != null) anchors.push({ i, v: Number(real[i]) });
+      }
+
+      // Interpolar linealmente entre cada par de anclas consecutivas
+      if (anchors.length > 1) {
+        for (let a = 0; a < anchors.length - 1; a++) {
+          const left = anchors[a];
+          const right = anchors[a + 1];
+          const span = right.i - left.i;
+          if (span <= 0) continue;
+          for (let k = left.i; k <= right.i; k++) {
+            const frac = (k - left.i) / span;
+            real[k] = Number((left.v + frac * (right.v - left.v)).toFixed(2));
+          }
         }
       }
     }
@@ -258,23 +339,39 @@ export const buildProgressSeries = (proj, progress) => {
       }
     }
 
-    // Interpolar desde fecha inicial (0) hasta el primer punto del backend,
-    // y luego entre todos los puntos del backend
+    // Interpolar la línea ideal usando interpolación suave también
     if (ideal.length > 0) {
-      const idealAnchors = [];
+      const idealPoints = [];
       for (let i = 0; i < ideal.length; i++) {
-        if (ideal[i] != null) idealAnchors.push({ i, v: Number(ideal[i]) });
+        if (ideal[i] != null) {
+          idealPoints.push({ label: labels[i], value: Number(ideal[i]) });
+        }
       }
       
-      if (idealAnchors.length > 1) {
-        for (let a = 0; a < idealAnchors.length - 1; a++) {
-          const left = idealAnchors[a];
-          const right = idealAnchors[a + 1];
-          const span = right.i - left.i;
-          if (span <= 0) continue;
-          for (let k = left.i; k <= right.i; k++) {
-            const frac = (k - left.i) / span;
-            ideal[k] = Number((left.v + frac * (right.v - left.v)).toFixed(2));
+      if (idealPoints.length >= 2) {
+        const smoothIdeal = smoothInterpolation(idealPoints, labels);
+        for (let i = 0; i < labels.length; i++) {
+          if (smoothIdeal[i] !== null) {
+            ideal[i] = smoothIdeal[i];
+          }
+        }
+      } else {
+        // Fallback a interpolación lineal para la línea ideal
+        const idealAnchors = [];
+        for (let i = 0; i < ideal.length; i++) {
+          if (ideal[i] != null) idealAnchors.push({ i, v: Number(ideal[i]) });
+        }
+        
+        if (idealAnchors.length > 1) {
+          for (let a = 0; a < idealAnchors.length - 1; a++) {
+            const left = idealAnchors[a];
+            const right = idealAnchors[a + 1];
+            const span = right.i - left.i;
+            if (span <= 0) continue;
+            for (let k = left.i; k <= right.i; k++) {
+              const frac = (k - left.i) / span;
+              ideal[k] = Number((left.v + frac * (right.v - left.v)).toFixed(2));
+            }
           }
         }
       }

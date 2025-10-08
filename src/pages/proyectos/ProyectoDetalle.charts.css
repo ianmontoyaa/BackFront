@@ -1,11 +1,15 @@
-/* Charts styles: donut, legend, canvas wrappers */
 .chart-container { display:flex; flex-direction:column; align-items:stretch; gap:16px; }
-/* Título fijo centrado, no se mueve con el contenido al lado */
+
 .budget-chart-container .chart-title { margin:0; font-size:18px; font-weight:700; text-align:center; position:relative; margin-top:30px; z-index:2; background:transparent; }
-.chart-split { display:grid; grid-template-columns:1fr 1  fr; gap:20px; align-items:start; }
-/* Modo ampliado (por defecto actual): hacer izquierda más ancha */
-.chart-split.expanded { grid-template-columns: 3fr 2fr; }
-/* Modo mitad y mitad: 50/50 */
+.chart-split { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+
+.chart-split.expanded { 
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 28px !important;
+  width: 100% !important;
+}
+
 .chart-split.half { grid-template-columns: 1fr 1fr; }
 .chart-left { display:flex; align-items:stretch; justify-content:stretch; }
 .chart-left > .chart-container, .chart-left .progress-chart-container { width: 100%; }
@@ -47,8 +51,7 @@
 .legend-color { width:12px; height:12px; border-radius:3px; flex-shrink:0; }
 .legend-text { color:#374151; font-weight:600; display:inline-block; max-width:calc(100% - 28px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
-/* Alineación vertical: centrar donut y leyenda respecto al contenedor */
-/* Alineación vertical: centrar donut y leyenda respecto al contenedor */
+
 .budget-chart-container .chart-legend, .budget-chart-container .circular-chart-wrapper { align-self:center; }
 
 @media (max-width:860px) {
@@ -57,15 +60,12 @@
   .chart-legend { min-width:0; width:100%; align-items:center; }
 }
 
-/* Forzar que el contenido del gráfico (donut + leyenda) esté en horizontal */
 .budget-chart-container .chart-content { display:flex; align-items:center; justify-content:center; gap:32px; flex-wrap:nowrap; margin-top:80px; transition: margin-top 240ms ease; }
 
-/* En móviles, pasar a vertical para mejor lectura */
 @media (max-width:640px) {
   .chart-content { flex-direction:column; gap:16px; }
 }
 
-/* --- Nuevos estilos para las tarjetas métricas en el header del proyecto --- */
 .metrics-grid {
   display:grid;
   grid-template-columns:repeat(4, 1fr);
@@ -79,11 +79,10 @@
   justify-content:space-between;
   padding:18px 20px;
   border-radius:12px;
-  /* fondo degradado por defecto (se puede sobrescribir por tarjeta) */
   background: var(--metric-default-grad);
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
   border: 1px solid rgba(15,23,42,0.04);
-  position: relative; /* contenedor para icono absoluto */
+  position: relative; 
   overflow: visible;
 }
 
@@ -108,10 +107,9 @@
   justify-content:center;
   background: transparent;
   box-shadow: none;
-  color: var(--metric-icon); /* fallback color for svg */
+  color: var(--metric-icon); 
 }
 
-/* Degradados personalizados por tipo de tarjeta */
 .budget-card { background: var(--metric-budget-grad); border-left:6px solid var(--metric-budget); }
 .progress-card { background: var(--metric-progress-grad); border-left:6px solid var(--metric-progress); }
 .cost-card { background: var(--metric-cost-grad); border-left:6px solid var(--metric-cost); }
@@ -144,22 +142,19 @@
   .metric-value { font-size:20px; }
 }
 
-/* Centrar y espaciar mejor la sección de chart para que quede similar a la imagen */
 .chart-section { margin-top:18px; padding:6px 0 24px 0; }
 .chart-split { gap:26px; }
 
-/* --- Modo ampliado vertical: apilar gráficos uno debajo del otro y ampliar áreas --- */
-.chart-split.expanded {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  width: 100%;
+@media (max-width: 860px) {
+  .chart-split { grid-template-columns:1fr; }
 }
 
-/* En modo expandido, forzar que las columnas ocupen el 100% del ancho */
 .chart-split.expanded .chart-left,
 .chart-split.expanded .chart-right {
-  width: 100%;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 1 1 100% !important;
+  align-self: stretch;
 }
 
 .chart-split.expanded .chart-right .progress-chart-container,
@@ -167,11 +162,45 @@
   width: 100%;
 }
 
-/* Expandir alturas de canvas cuando el contenedor indique modo expandido */
+.chart-container.expanded-vertical {
+  width: 100% !important;
+  min-height: 400px;
+}
+
+.chart-container.expanded-vertical .chart-animated {
+  width: 100% !important;
+}
+
+.chart-container.expanded-vertical .chart-animated.expanded {
+  width: 100% !important;
+}
+
+.chart-split.expanded .chart-container,
+.chart-split.expanded .progress-chart-container,
+.chart-split.expanded .comparison-chart-container,
+.chart-split.expanded .budget-chart-container {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.chart-split.expanded .budget-chart-container .chart-content {
+  width: 100% !important;
+  justify-content: space-around !important;
+  gap: 40px !important;
+}
+
+.chart-split.expanded .circular-chart-wrapper {
+  min-width: 220px;
+}
+
+.chart-split.expanded .budget-chart-container .chart-legend {
+  min-width: 250px;
+  max-width: 300px;
+}
+
 .progress-chart-canvas.xlarge { height: 520px; }
 .comparison-chart-container.expanded .progress-chart-canvas { height: 520px; }
 
-/* Toggle de layout */
 .layout-toggle { display:inline-flex; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; background:#fff; }
 .layout-btn { padding:6px 10px; font-size:12px; font-weight:600; color:#374151; background:transparent; border:none; cursor:pointer; }
 .layout-btn + .layout-btn { border-left:1px solid #e2e8f0; }

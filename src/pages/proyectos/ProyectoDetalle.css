@@ -216,7 +216,7 @@
   text-align: center;
 }
 .peso-cell {
-  font-weight: 600; /* un poco más gruesa para destacar el peso */
+  font-weight: 600;
   color: #374151;
 }
 

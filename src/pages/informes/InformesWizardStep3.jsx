@@ -4,7 +4,7 @@ import { ActivitiesIcon, TimerIcon, ProgressIcon, ReportCheckIcon, WarningIcon }
 import { useInformeSubmission } from '../../hooks/useInformeSubmission';
 import { calculateInformeStats, calculateProjectedProgress, calculateProjectHours, extractCargoPresupuestoData } from '../../utils/informesStep3Utils';
 
-const InformesWizardStep3 = ({ informeData, proyectosData, selectedProjects, onFinish, onBack, onCancel }) => {
+const InformesWizardStep3 = ({ informeData, proyectosData, selectedProjects, novedadesData = [], onFinish, onBack, onCancel }) => {
   const {
     isSubmitting,
     submitError,
@@ -33,13 +33,14 @@ const InformesWizardStep3 = ({ informeData, proyectosData, selectedProjects, onF
   console.log('🔍 InformesWizardStep3 - datos:', {
     informeData: informeData?.length || 0,
     proyectosData: proyectosData?.length || 0,
+    novedadesData: novedadesData?.length || 0,
     cargoData: cargoData?.length || 0,
     canSubmit,
     proyectosDataSample: proyectosData?.[0]
   });
 
   const handleSubmit = () => {
-    handleGenerateReport(informeData, proyectosData);
+    handleGenerateReport(informeData, proyectosData, novedadesData);
   };
 
   return (

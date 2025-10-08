@@ -133,7 +133,10 @@ const BudgetComparisonChart = ({ data, title = 'Presupuesto vs Cargado por Rubro
     return (
     <div className="chart-container progress-chart-container">
       {showTitle && (
-        <h3 className="chart-title" style={{ marginBottom: '8px' }}>{title}</h3>
+        <>
+          <h3 className="chart-title" style={{ marginBottom: '8px' }}>{title}</h3>
+          <div className="chart-subtitle">Presupuestado vs Cargado</div>
+        </>
       )}
 
       <div className="progress-chart-canvas large" style={{ height: '380px' }}>
